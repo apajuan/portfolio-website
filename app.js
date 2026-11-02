@@ -10,63 +10,68 @@
   /* ---------- project case-study data (ported from the prototype) ---------- */
   var PROJECTS = [
     {
-      id: 'fmcg', num: '01', title: 'Business Analysis & QA Internship',
+      id: 'fmcg', num: '01', title: 'Business Analysis & Project Management Internship',
       org: 'Major FMCG / food manufacturer · PH', year: '2026',
-      role: 'IT Business Analyst Intern', confidential: true, terminal: false,
-      tags: ['BA', 'QA', 'Requirements', 'FSD', 'Process Mapping', 'Jira', 'draw.io', 'Excel', 'UAT', 'Defect Management'],
-      problem: 'Business-critical processes and production systems needed clear functional specification and rigorous validation before rollout across a large-scale national distribution network.',
-      contribution: 'I worked as a functional business analyst and stepped into a cross-functional QA role on two separate production-bound projects, partnering directly with stakeholders and developers.',
-      outcomeSummary: 'Validated a billing/invoicing reconfiguration impacting ~800 retail stores via 1,000+ test cases, and ran regression on an Android upgrade across hundreds of field devices, each surfacing release-blocking defects fixed before go-live.',
+      role: 'IT Business Analyst / Project Management Intern', confidential: true, terminal: false,
+      tags: ['BA', 'PM', 'QA', 'Requirements', 'FSD', 'Process Mapping', 'Workflow Automation', 'Jira', 'draw.io', 'AppSheet', 'UAT', 'Defect Management'],
+      problem: 'An internal quality-audit process was still manual and needed to be digitized. Separately, two production-bound system changes across a national distribution network needed full validation before go-live.',
+      contribution: 'I owned the audit-workflow digitization from the first stakeholder session to the configured build, covering both the analysis and the delivery. On the two other projects I joined QA, running test cycles and working defects to closure with the developers.',
+      outcomeSummary: 'Took an internal audit process from requirements to a working digital workflow, and validated a billing change for ~800 retail stores (1,000+ test cases) and an Android upgrade for hundreds of field devices, with release-blocking defects closed before go-live.',
       approach: [
-        { label: 'BA track', body: 'Ran requirements-elicitation sessions with 5+ stakeholders across two departments, mapped As-Is and To-Be process flows in draw.io, and authored a Functional Specification Document for an internal, ISO-aligned quality-audit workflow.' },
-        { label: 'QA track', body: 'Designed and executed test cases in Excel, tracked and managed defects in Jira, and partnered with developers on resolution across two projects: an invoicing/billing reconfiguration and an Android OS upgrade for a field-delivery tablet application.' }
+        { label: 'Requirements & spec', body: 'Ran requirements-elicitation sessions with 5+ stakeholders across two departments, mapped As-Is and To-Be process flows in draw.io, and authored the Functional Specification Document that became the agreed baseline for an ISO-aligned quality-audit workflow.' },
+        { label: 'Build & delivery', body: 'Built a working version of the workflow in AppSheet and Google Sheets, with a dynamic approval engine, an immutable audit log, and automated email notifications. Then configured the final workflow in a document management system, keeping it traceable back to the spec.' },
+        { label: 'QA track', body: 'Designed and executed test cases in Excel, tracked defects to closure in Jira, and worked with developers on fixes across two projects: an invoicing/billing reconfiguration and an Android OS upgrade for a field-delivery tablet application.' }
       ],
       outcomes: [
-        'Validated a customer billing/invoicing reconfiguration impacting ~800 retail stores nationwide via 1,000+ test cases, surfacing multiple release-blocking defects resolved before go-live.',
+        'Delivered a digitized quality-audit workflow, from the first stakeholder session to the configured build, with the FSD as the agreed baseline.',
+        'Validated a customer billing/invoicing reconfiguration impacting ~800 retail stores nationwide via 1,000+ test cases, tracking 10+ defects to closure before release.',
         'Ran regression testing (200+ test cases) on an Android OS upgrade deployed across hundreds of field devices nationally, catching a critical blocking defect that kept a faulty release out of production logistics.'
       ],
-      stack: ['Business Analysis', 'Requirements Elicitation', 'FSD', 'As-Is/To-Be Mapping', 'Jira', 'draw.io', 'Excel', 'UAT', 'Defect Management'],
+      stack: ['Business Analysis', 'Project Management', 'Requirements Elicitation', 'FSD', 'As-Is/To-Be Mapping', 'AppSheet', 'Jira', 'draw.io', 'Excel', 'UAT', 'Defect Management'],
       repoLink: null
     },
     {
-      id: 'subtitle', num: '02', title: 'Subtitle-Localization Tooling',
-      org: 'Self-initiated · freelance', year: '2023 to 2025',
-      role: 'Builder', confidential: false, terminal: true,
-      tags: ['Automation', 'QA/Validation', 'Python', 'CLI', 'Google Speech-to-Text', 'AI tooling', 'Process Improvement'],
-      problem: 'Managing subtitle-timing progress and quality across 50+ videos per project by hand was slow and error-prone, and I wanted to know whether AI could speed up the first draft.',
-      contribution: 'I built the tooling myself to fix a bottleneck in my freelance localization work (1M+ content views sustained over several years), then tested an AI-assisted approach and made an honest call on whether it was good enough.',
-      outcomeSummary: 'A command-line dashboard with automated .ass quality checks and one-click packaging, plus a working but deliberately shelved AI drafting prototype that I kept out of production after careful accuracy testing.',
-      approach: [
-        { label: 'CLI progress + QA dashboard', body: 'Built a Python command-line dashboard tracking progress across every video in a project, with automated quality validation on .ass subtitle files. Programmatic checks flag overlong, too-short, and malformed lines, essentially a custom test suite for subtitle quality. Added one-click end-of-project packaging that zips deliverables and auto-drafts the client email with completion statistics.' },
-        { label: 'AI-assisted drafting prototype', body: 'Prototyped a tool integrating Google’s speech-to-text API to auto-generate .ass drafts for human review. I present this as an exploration: it proved out API integration, AI-assisted automation, and end-to-end pipeline design. After testing its accuracy limits I decided it was not production-ready. Knowing when not to ship is part of the work.' }
-      ],
-      outcomes: [
-        'Cut manual progress-tracking and QA overhead across 50+ videos per project down to a single command.',
-        'Caught overlong, too-short and malformed lines automatically before delivery, instead of by eye.',
-        'Validated an AI drafting pipeline end-to-end, then made a documented decision not to ship it because accuracy was below the bar.'
-      ],
-      stack: ['Python', 'CLI', 'Automation', 'QA/Validation', 'Google Speech-to-Text API', 'AI tooling', 'Process Improvement'],
-      repoLink: 'https://github.com/apajuan'
-    },
-    {
-      id: 'capstone', num: '03', title: 'Community-Based Reporting & Response System',
+      id: 'capstone', num: '02', title: 'Community-Based Reporting & Response System',
       org: 'Biñan City CDRRMO · Capstone', year: '2025',
       role: 'Lead Researcher & Developer', confidential: false, terminal: false,
-      tags: ['BA', 'System Architecture', 'Mobile', 'Web Portal', 'AES-256/RBAC/MFA', 'Agile/Scrum', 'Civic Tech', 'Security'],
+      tags: ['BA', 'PM', 'Requirements', 'Agile/Scrum', 'UAT', 'System Architecture', 'Mobile', 'Web Portal', 'AES-256/RBAC/MFA', 'Civic Tech', 'Security'],
       problem: 'The Biñan City CDRRMO relied on manual, verbal-only incident-reporting workflows with no real-time coordination and no data trail.',
-      contribution: 'I led requirements analysis and stakeholder validation, designed the system architecture, and coordinated development across the team.',
-      outcomeSummary: 'A cross-platform system on a four-layer modular architecture, designed and built as an alternative to a manual, verbal-only incident-reporting workflow: geotagged reporting, responder coordination, and centralized dispatch.',
+      contribution: 'I led our three-person team. I ran requirements analysis and stakeholder validation, set the system architecture, and coordinated development through one-week sprints, while writing the applications myself.',
+      outcomeSummary: 'A three-app incident reporting and dispatch system, designed and built as an alternative to a manual, verbal-only workflow, planned in one-week sprints and checked through usability testing (20 participants) and UAT (65 participants).',
       approach: [
-        { label: 'Architecture & build', body: 'Designed and built a four-layer modular system: a mobile app for geotagged incident reporting and real-time responder coordination; a responder interface; and a centralized web administrative portal for incident validation, resource dispatching, and geographic data analytics.' },
-        { label: 'Security & delivery', body: 'Implemented a security framework compliant with the Data Privacy Act (AES-256/SSL encryption, role-based access control, MFA), and delivered the system through one-week Agile Scrum sprints with continuous stakeholder validation.' }
+        { label: 'Requirements & planning', body: 'Worked out the requirements with the CDRRMO as the model case: how reports come in, who validates them, and how responders get dispatched. Broke the build into one-week Agile Scrum sprints tracked in GitHub Projects, with feature branches and peer-reviewed pull requests.' },
+        { label: 'Architecture & build', body: 'Designed and built a four-layer modular system: a mobile app for geotagged incident reporting and real-time responder coordination; a responder interface; and a centralized web administrative portal for incident validation, resource dispatching, and geographic data analytics. Security follows the Data Privacy Act (AES-256/SSL encryption, role-based access control, MFA).' },
+        { label: 'Testing & acceptance', body: 'Testing ran inside every sprint: unit, integration, end-to-end, load, and security scans. The finished system then went through usability testing with 20 participants on the System Usability Scale, and User Acceptance Testing with 65 participants working through simulated scenarios.' }
       ],
       outcomes: [
-        'Designed and built the whole system, from requirements and architecture through to a working mobile app, responder interface, and web portal.',
-        'Built in geotagged reporting, real-time responder coordination, and a central portal for validation, dispatch and geographic analytics.',
-        'Shipped a DPA-compliant security framework (AES-256/SSL, RBAC, MFA) from day one.'
+        'Took the system from requirements and architecture to a working mobile app, responder interface, and web portal.',
+        'Kept a three-person team on one-week sprints, tracked in GitHub Projects, with peer review before each merge.',
+        'Ran usability testing (20 participants, SUS) and UAT (65 participants) on the finished build.',
+        'Built in a DPA-compliant security framework (AES-256/SSL, RBAC, MFA) from the start.'
       ],
-      stack: ['Requirements Analysis', 'Stakeholder Management', 'System Architecture', 'Mobile Development', 'Web Portal', 'AES-256 / RBAC / MFA', 'Agile/Scrum'],
+      stack: ['Requirements Analysis', 'Stakeholder Management', 'Agile/Scrum', 'GitHub Projects', 'UAT', 'System Architecture', 'Mobile Development', 'Web Portal', 'AES-256 / RBAC / MFA'],
       repoLink: null
+    },
+    {
+      id: 'subtitle', num: '03', title: 'Subtitle-Localization Tooling',
+      org: 'Self-initiated · freelance', year: '2023 to 2025',
+      role: 'Project owner & builder', confidential: false, terminal: true,
+      tags: ['PM', 'Delivery Tracking', 'Automation', 'QA/Validation', 'Python', 'CLI', 'Google Speech-to-Text', 'AI tooling', 'Process Improvement'],
+      problem: 'My freelance localization projects ran to 50+ videos each, and tracking progress, quality, and deadlines by hand was slow and error-prone. I also wanted to know whether AI could speed up the first draft.',
+      contribution: 'I ran these projects for international clients (1M+ content views sustained over several years) and built the tooling myself to fix my own delivery bottleneck. Then I tested an AI-assisted approach and made an honest call on whether it was good enough.',
+      outcomeSummary: 'A command-line dashboard that tracks progress, time left, and an ETA across a whole project, with automated .ass quality checks and one-click client handoff, plus an AI drafting prototype I tested and chose not to ship.',
+      approach: [
+        { label: 'CLI progress + QA dashboard', body: 'Built a Python command-line dashboard tracking every video in a project: percent complete, time left, and a live ETA based on session pace. Automated checks on .ass subtitle files flag overlong, too-short, and malformed lines before delivery, a custom test suite for subtitle quality. One-click end-of-project packaging zips the deliverables and drafts the client email with completion statistics.' },
+        { label: 'AI-assisted drafting prototype', body: 'Prototyped a tool integrating Google’s speech-to-text API to auto-generate .ass drafts for human review. I present this as an exploration: it proved out API integration, AI-assisted automation, and end-to-end pipeline design. After testing its accuracy limits I decided it was not production-ready. Knowing when not to ship is part of the job.' }
+      ],
+      outcomes: [
+        'Turned progress tracking, time-left estimates, and QA across 50+ videos per project into a single command.',
+        'Caught overlong, too-short and malformed lines automatically before delivery, instead of by eye.',
+        'Drafted the end-of-project client email automatically, with completion statistics.',
+        'Validated an AI drafting pipeline end-to-end, then made a documented decision not to ship it because accuracy was below the bar.'
+      ],
+      stack: ['Python', 'CLI', 'Delivery Tracking', 'Automation', 'QA/Validation', 'Google Speech-to-Text API', 'AI tooling', 'Process Improvement'],
+      repoLink: 'https://github.com/apajuan'
     },
     {
       id: 'parking', num: '04', title: 'IoT-Based Smart Parking System',
@@ -74,7 +79,7 @@
       role: 'Hardware Lead & Full-Stack Developer', confidential: false, terminal: false,
       tags: ['IoT', 'Arduino', 'Wemos R1', 'RFID', 'Next.js', 'Supabase', 'PostgreSQL', 'Full-stack'],
       problem: 'Manual parking management with no automated access control and no real-time occupancy data.',
-      contribution: 'I led the hardware and built the full stack, from the microcontroller firmware through the database to the monitoring dashboard.',
+      contribution: 'I led the hardware and built the full stack, from the microcontroller firmware through the database to the monitoring dashboard. It is the kind of build that lets me follow a technical team closely when I write the requirements for one.',
       outcomeSummary: 'A working access-control system spanning microcontrollers, sensors, a real-time database, and a remote dashboard.',
       approach: [
         { label: 'Hardware', body: 'Arduino + Wemos R1 microcontrollers interfacing with RFID sensors for gate access control.' },
@@ -288,7 +293,7 @@
       '<div class="detail" role="dialog" aria-modal="true" aria-label="' + esc(p.title) + ' case study">' +
         '<div class="detail-bar"><div class="inner">' +
           '<button data-close>← Back to projects</button>' +
-          '<a href="resume.pdf" download>Résumé ↓</a>' +
+          '<a href="documents/Juan_Raphael_Dilag_Resume.pdf" download>Résumé ↓</a>' +
         '</div></div>' +
         '<article>' +
           (nda ? '<div class="tagline">' + nda + '</div>' : '') +

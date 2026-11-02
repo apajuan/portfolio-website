@@ -1,6 +1,6 @@
 # raphaeldilag.xyz
 
-Personal portfolio for **Juan Raphael (Apa) Dilag** — a Functional Business Analyst & QA who also ships code. Live at **[raphaeldilag.xyz](https://raphaeldilag.xyz)**.
+Personal portfolio for **Juan Raphael (Apa) Dilag**, a Business Analyst / Project Manager with a technical background in full-stack and IoT builds. Live at **[raphaeldilag.xyz](https://raphaeldilag.xyz)**.
 
 Built deliberately as a **lean, dependency-free static site**: plain HTML, CSS, and vanilla JavaScript. No framework, no bundler, no build step, no package manager. Deploy by serving the files.
 
