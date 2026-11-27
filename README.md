@@ -6,18 +6,11 @@ Built deliberately as a **lean, dependency-free static site**: plain HTML, CSS, 
 
 ## Stack
 
-- `index.html` — all content, statically rendered so the site works without JavaScript and is fully crawlable. Meta/OG/favicon live in the head.
-- `styles.css` — design tokens (`:root` + `[data-theme="light"]`) and every component style.
-- `app.js` — all interactivity (vanilla JS, no dependencies). Case-study detail content lives in a `projects` data array here, keyed by id; static cards link to it via `data-id`.
-- `documents/` — résumé, certifications, and CV PDFs served alongside the site. Must ship with any deploy.
-
-## Features
-
-- **Theme toggle** — dark-first with a light mode; respects `prefers-color-scheme` and persists to `localStorage`.
-- **Animated hero canvas** — two modes (flow field / Game of Life), persisted and automatically disabled under `prefers-reduced-motion`.
-- **Filterable projects** — skill tags filter the project grid; cards open into a reusable case-study detail overlay (Esc closes, body scroll locks).
-- **Accessible** — WCAG AA contrast, semantic HTML, keyboard navigation, alt text, and `prefers-reduced-motion` honored throughout.
-- **Typography** — Hanken Grotesk (body/headings) + IBM Plex Mono (labels, metadata, tags), loaded from Google Fonts.
+- `index.html`: all homepage content, rendered statically so it works without JavaScript and can be crawled.
+- `home.css`: homepage styles (Schibsted Grotesk headings, Source Serif 4 body text).
+- `home.js`: the Game of Life hero (pauses for reduced motion) and the case study pages, whose text lives in a `PROJECTS` array keyed by id.
+- `coursework.html`, `coursework.css`, `coursework.js`, `styles.css`: the coursework page.
+- `documents/`: résumé and certificate PDFs served with the site.
 
 ## Run locally
 
@@ -30,7 +23,7 @@ python3 -m http.server
 
 ## Deploy
 
-Serve the static files behind any host or CDN (the site is deployed on Vercel with Vercel Web Analytics). Ensure `index.html`, `styles.css`, `app.js`, and the `documents/` folder are all included.
+Serve the static files behind any host or CDN (the site is deployed on Vercel with Vercel Web Analytics). Make sure `index.html`, `home.css`, `home.js`, the coursework files and the `documents/` folder are all included.
 
 ## Contact
 
