@@ -13,7 +13,7 @@
       outcomeSummary: 'Took an internal audit process from requirements to a working digital workflow, and validated a billing change for ~800 retail stores (1,000+ test cases) and an Android upgrade for hundreds of field devices, with release-blocking defects closed before go-live.',
       approach: [
         { label: 'Requirements & spec', body: 'Ran requirements-elicitation sessions with 5 to 6 stakeholders across two departments, mapped As-Is and To-Be process flows in draw.io, and authored the Functional Specification Document that became the agreed baseline for an ISO-aligned quality-audit workflow.' },
-        { label: 'Build & delivery', body: 'Built a working version of the workflow in AppSheet and Google Sheets, with a dynamic approval engine, an immutable audit log, and automated email notifications. Then configured the final workflow in a document management system, keeping it traceable back to the spec.' },
+        { label: 'Build & delivery', body: 'Configured the digitized audit workflow in the company’s document management system, keeping it traceable back to the spec. Separately, rebuilt and extended the MIS department’s access request app in AppSheet and Google Sheets, with a multi-stage approval process, an audit log that cannot be edited, and automated email notifications.' },
         { label: 'QA track', body: 'Designed and executed test cases in Excel, tracked defects to closure in Jira, and worked with developers on fixes across two projects: an invoicing/billing reconfiguration and an Android OS upgrade for a field-delivery tablet application.' }
       ],
       outcomes: [
@@ -156,7 +156,7 @@
     var toggleBtn = life.querySelector('[data-life-toggle]');
     var reseedBtn = life.querySelector('[data-life-reseed]');
     var COLS = 72, ROWS = 18, GAP = 2;
-    var ON = '#E0431A', OFF = '#F2F2EF';
+    var ON = '#2B47D6', OFF = '#EEF0F5';
     var grid, gen = 0, timer = null;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://raphaeldilag.xyz/og-image.png">
 
   <link rel="canonical" href="https://raphaeldilag.xyz/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%23E0431A'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%23E0431A'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%232B47D6'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%232B47D6'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%23ffffff'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,8 @@
           <p class="entry-role"><strong>IT business analyst and project management intern</strong>, Biñan City, Laguna</p>
           <ul>
             <li>Led requirements sessions with five to six stakeholders to move an internal quality audit from paper to a digital process. Mapped the current and future process in draw.io and wrote the functional spec the build was based on.</li>
-            <li>Built the workflow app in AppSheet and Google Sheets, with an approval process that adapts to each request, an audit log that can’t be edited, and automatic email notifications. Then configured the final workflow in the company’s document management system.</li>
+            <li>Configured the new audit workflow in the company’s document management system, handling both the analysis and the build.</li>
+            <li>Rebuilt and extended the MIS department’s access request app in AppSheet. Details are under Projects.</li>
             <li>Ran 1,184 test cases on a customer conversion project covering about 800 retail stores, and tracked 11 defects in Jira until each was fixed before release.</li>
             <li>Ran 235 test cases on an Android upgrade for hundreds of field tablets, and caught one critical bug before the rollout.</li>
           </ul>
@@ -115,47 +116,65 @@
       <h2>Projects</h2>
 
       <article class="entry">
-        <div class="entry-date">2025</div>
         <div class="entry-body">
           <h3>Community reporting and response system</h3>
-          <p>My capstone, where I was lead researcher and developer. We designed it around how the Biñan City disaster risk office (CDRRMO) works, as a base other municipalities could adapt. I wrote all three apps: one for residents to report incidents with their location, one for responders to accept a dispatch and send updates from the field, and a web portal where the office checks reports, sends out responders and sees where incidents happen. We ran it in one-week sprints and tested it with 65 people.</p>
+          <p>My capstone at Mapúa. I led a team of three as lead researcher and developer. We designed it around how the Biñan City disaster risk office (CDRRMO) works, as a base other municipalities could adapt. It gives the office one system for incident reports that used to come in only by phone or radio: three connected apps on a shared Supabase (PostgreSQL and PostGIS) backend.</p>
+          <ul>
+          <li><strong>Resident app</strong> (React Native, Expo). Residents sign in with a one-time code and verify their identity with a government ID, which is read by OCR and then checked by an operator. They can report police, medical, fire and other incidents with their GPS location and photos, follow each report’s status, get city alerts, and call local hotlines or an SOS number.</li>
+          <li><strong>Command center web portal</strong> (Next.js). Operators review each report and either open a new incident, link it to one already open (the portal suggests the nearest incident of the same type), or mark it as spam with a warning or a ban. They send out responders and follow each incident from pending to resolved, forward non-emergencies such as road damage to the right city department, watch incidents appear live on a map, and send push notifications city-wide or to one person.</li>
+          <li><strong>Responder app</strong> (React Native, Expo). Responders get dispatch alerts, accept or decline them, find the scene on a map, and update the status until the incident is resolved.</li>
+          <li><strong>Security and testing.</strong> Database rules limit what each role can see, operators sign in with multi-factor authentication, and every status change is logged under the operator who made it. The portal has 152 automated tests that cover 89% of its lines of code. We built it in one-week sprints, then ran usability testing with 20 people and user acceptance testing with 65.</li>
+          </ul>
           <button type="button" class="case-link" data-case="capstone">Read the case study</button>
         </div>
       </article>
 
       <article class="entry">
-        <div class="entry-date">2023 to 2026</div>
         <div class="entry-body">
-          <h3>A toolkit for running my freelance subtitle work</h3>
-          <p>I time subtitles for a long-term client, one film per job. I built my own tools to run that work like a small project office. Everything runs offline on my own machine.</p>
+          <h3>Access request approval system</h3>
+          <p>I rebuilt and extended a partly working AppSheet app that Gardenia Bakeries’ MIS department uses for network and system access requests.</p>
           <ul>
-            <li><strong>Progress and quality checks.</strong> A tracker shows how far each job is and flags any line over 7.5 seconds before delivery. A local web dashboard (Python, FastAPI) lists the problem lines, zips the finished files and drafts the delivery email.</li>
-            <li><strong>Forecasting and finances.</strong> I logged every job since 2021 and built an eight-week forecast of incoming work. Tested against past data, it beats a simple average (Brier score 0.136 against 0.157). A finance view matches each payment to the work it paid for, to within 0.3% of what was billed, and projects the next six months.</li>
-            <li><strong>On-screen text detection.</strong> About 2,700 lines of Python. An OCR model reads text in the video, a small local language model checks each reading and adds an English translation, and the tool drafts timed subtitle lines for me to review. A test suite of known videos, including ones with no text, has to pass after every change.</li>
-            <li><strong>Safety rules.</strong> The tools can only take four actions that change anything, and they never delete or overwrite a file.</li>
+          <li>Built out a multi-stage approval process across 32 tables that routes each request by company and system module.</li>
+          <li>Added an audit log that can’t be edited once a record is written.</li>
+          <li>Set up seven automatic email notifications across the approval flow.</li>
+          <li>Limited approval rights to accounts on the company’s email domain.</li>
           </ul>
         </div>
       </article>
 
       <article class="entry">
-        <div class="entry-date">2024</div>
         <div class="entry-body">
-          <h3>Smart parking system</h3>
-          <p>An RFID gate running on Arduino, a live PostgreSQL backend, and a Next.js dashboard to watch it all. I led the hardware side and built the software.</p>
-          <button type="button" class="case-link" data-case="parking">Read the case study</button>
+          <h3>A toolkit for running my freelance subtitle work</h3>
+          <p>I time subtitles for a long-term client, one film per job. I built my own tools to run that work like a small project office. Everything runs offline on my own machine.</p>
+          <ul>
+          <li><strong>Progress and quality checks.</strong> A tracker shows how far each job is and flags any line over 7.5 seconds before delivery. A local web dashboard (Python, FastAPI) lists the problem lines, zips the finished files and drafts the delivery email.</li>
+          <li><strong>Forecasting and finances.</strong> I logged every job since 2021 and built an eight-week forecast of incoming work. Tested against past data, it beats a simple average (Brier score 0.136 against 0.157). A finance view matches each payment to the work it paid for, to within 0.3% of what was billed, and projects the next six months.</li>
+          <li><strong>On-screen text detection.</strong> About 2,700 lines of Python. An OCR model reads text in the video, a small local language model checks each reading and adds an English translation, and the tool drafts timed subtitle lines for me to review. A test suite of known videos, including ones with no text, has to pass after every change.</li>
+          <li><strong>Safety rules.</strong> The tools can only take four actions that change anything, and they never delete or overwrite a file.</li>
+          </ul>
         </div>
       </article>
 
       <article class="entry">
-        <div class="entry-date">2025 to now</div>
         <div class="entry-body">
-          <h3>BetterGov.ph portal for Calamba City</h3>
-          <p>I’m volunteering on my city’s open-source transparency portal, built from the BetterGov.ph template and styled to Calamba’s official branding.</p>
-          <button type="button" class="case-link" data-case="bettergov">Read the case study</button>
+          <h3>Hardware consulting for student research teams</h3>
+          <p>Paid feasibility reviews and firmware work for student device projects. I reviewed five proposals in 2026. Two examples:</p>
+          <h4>Smart diabetes care kit: feasibility and scope review</h4>
+          <ul>
+          <li>Defined the project objectives and the measures used to evaluate the prototype.</li>
+          <li>Reviewed the proposal for technical feasibility and narrowed the features to what the team could build and test.</li>
+          </ul>
+          <h4>Banknote and coin reader for people with visual impairments: requirements and firmware</h4>
+          <ul>
+          <li>Set the device requirements, including spoken denominations, a tray that returns the money, and counterfeit coin detection.</li>
+          <li>Chose the components, including an ESP32 controller and an LDC1612 inductive sensor to check coins.</li>
+          <li>Trained a fuzzy neural network to recognize peso bills and coins.</li>
+          <li>Programmed the firmware: voice output, a running total that can be reset, and a spoken battery level.</li>
+          </ul>
         </div>
       </article>
 
-      <p class="aside-note">On the side, I designed a Roblox tycoon game for Filipino players, with the market research and a small-budget plan for making money from it. I also run a small food business and organize pop-up events. More small things live on <a href="https://fun.raphaeldilag.xyz">fun.raphaeldilag.xyz</a>.</p>
+      <p class="aside-note">On the side, I volunteer on BetterGov.ph’s Calamba City portal, an open-source transparency site built from the BetterGov.ph template. I also run a small food business and organize pop-up events.</p>
     </section>
 
     <section id="skills" class="section">
