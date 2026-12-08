@@ -1,1017 +1,730 @@
 <!DOCTYPE html>
-<!--
-  ============================================================
-  coursework.html · Academic software (machine problems + capstone)
-  built across the BSIT program. Shares styles.css design tokens
-  with index.html; page-specific layout lives in coursework.css.
 
-  SCREENSHOTS · how to add your own:
-  Each screenshot is a <figure class="shot ..."> with a placeholder
-  <div class="shot-ph"> inside a <div class="shot-frame">. To use a
-  real screenshot, just replace that placeholder div with an <img>:
-
-      <div class="shot-frame">
-        <img src="screenshots/ccis-login.png" alt="CCIS Events · login">
-      </div>
-
-  Drop the image files in a top-level  screenshots/  folder (create it).
-  Web screens use .shot--web (16:10); phone screens use .shot--mobile
-  (9:18). Images are shown uncropped (object-fit: contain). Once an
-  <img> is present, clicking it opens the lightbox automatically.
-  ============================================================
--->
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coursework and Capstone · Juan Raphael Dilag</title>
-  <meta name="description" content="Software Juan Raphael Dilag built as coursework across four years of the BSIT program: nine machine problems in C#, Python, PHP, SQL and the TypeScript and React stack, plus a final-year capstone, a community-based disaster reporting and response system for a city government office.">
-  <meta name="author" content="Juan Raphael A. Dilag">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Coursework and capstone, Juan Raphael Dilag</title>
+<meta content="Software Juan Raphael Dilag built as coursework across four years of the BSIT program: nine machine problems in C#, Python, PHP, SQL and the TypeScript and React stack, plus a final-year capstone, a community-based disaster reporting and response system for a city government office." name="description"/>
+<meta content="Juan Raphael A. Dilag" name="author"/>
+<meta content="website" property="og:type"/>
+<meta content="Coursework and capstone, Juan Raphael Dilag" property="og:title"/>
+<meta content="Nine machine problems across four years of BSIT, plus a final-year capstone disaster response system. Features, GUI, and the software and hardware behind each." property="og:description"/>
+<meta content="https://raphaeldilag.xyz/coursework.html" property="og:url"/>
+<meta content="https://raphaeldilag.xyz/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://raphaeldilag.xyz/coursework.html" rel="canonical"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%232B47D6'/%3E%3Crect x='18' y='18' width='8' height='8' fill='%232B47D6'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%23ffffff'/%3E%3C/svg%3E" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<link href="home.css" rel="stylesheet"/>
+<link href="coursework.css" rel="stylesheet"/>
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Coursework and Capstone · Juan Raphael Dilag">
-  <meta property="og:description" content="Nine machine problems across four years of BSIT, plus a final-year capstone disaster response system. Features, GUI, and the software and hardware behind each.">
-  <meta property="og:url" content="https://raphaeldilag.xyz/coursework.html">
-  <meta property="og:image" content="https://raphaeldilag.xyz/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="canonical" href="https://raphaeldilag.xyz/coursework.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121512'/%3E%3Ctext x='5' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23e8ece7'%3EA%3C/text%3E%3Ccircle cx='24' cy='22' r='2.5' fill='%237fb487'/%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="coursework.css">
-
-  <!-- set stored theme before paint to avoid a flash (same key as the main site) -->
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('apa-theme');
-        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
-  <!-- ============ NAV ============ -->
-  <header class="nav">
-    <nav>
-      <a href="index.html#top" class="brand">Apa Dilag<span>.</span></a>
-      <div class="nav-links">
-        <a href="index.html" class="navlink">← Portfolio</a>
-        <a href="#machine-problems" class="navlink">Machine Problems</a>
-        <a href="#capstone" class="navlink">Capstone</a>
-        <a href="#seminars" class="navlink">Seminars</a>
-        <button class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">Light</button>
-        <a href="documents/Juan_Raphael_Dilag_Resume.pdf" download class="btn btn-primary btn-sm">Résumé ↓</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="top">
-
-    <!-- ============ DOCUMENT HEADER ============ -->
-    <section class="doc-hero">
-      <div class="doc-kicker">Academic software · BSIT · 2021 to 2026</div>
-      <h1>Coursework and Capstone</h1>
-      <p class="doc-lead">The software I built as coursework across four years of my degree. It ranges from early console programs to a final-year capstone, a reporting and response system designed and built for a city disaster response office.</p>
-      <p class="doc-sub">There are nine machine problems here, written in C#, Python, Kotlin, PHP, SQL, and the TypeScript and React stack. They include console tools, desktop and mobile apps, database-driven web apps, and one full IoT build that runs from the hardware to the cloud. The capstone is a larger system: a real-time reporting and response platform for a local government unit, made up of several apps. Every entry below follows the same layout. First a look at the features, then screenshots of the GUI, then the software used, and the hardware where it applies. A final section, separate from the software, logs the technical seminars and workshops I attended for IT180L, each as a short summary with the takeaway I drew from it.</p>
-
-      <div class="doc-cta">
-        <a href="#machine-problems" class="btn btn-primary btn-md">Machine problems</a>
-        <a href="#capstone" class="btn btn-outline btn-md">Capstone project</a>
-        <a href="#seminars" class="btn btn-outline btn-md">Seminars</a>
-        <a href="https://github.com/JRADilag" target="_blank" rel="noopener" class="btn btn-outline btn-md">github.com/JRADilag ↗</a>
-      </div>
-
-      <div class="profile" style="margin-top:44px;">
-        <div class="row"><div class="k">program</div><div class="v">BS Information Technology (Cybersecurity)</div></div>
-        <div class="row"><div class="k">institution</div><div class="v">Mapúa Malayan Colleges Laguna · College of Computer &amp; Information Science</div></div>
-        <div class="row"><div class="k">span</div><div class="v">First year to fourth year, graduating 2026</div></div>
-        <div class="row"><div class="k">catalog</div><div class="v accent">9 machine problems and 1 capstone system (3 apps and a portal)</div></div>
-      </div>
-    </section>
-
-    <!-- ============ CONTENTS ============ -->
-    <nav class="toc" aria-label="Contents">
-      <div class="eyebrow">Contents</div>
-      <div class="toc-groups">
-        <div class="toc-group">
-          <h3>Machine problems</h3>
-          <ol>
-            <li><a href="#mp-cipher">Multi-Cipher Console Program</a></li>
-            <li><a href="#mp-pycrypto">Python Cryptography Toolkit</a></li>
-            <li><a href="#mp-marine">Marine Adventures, 2D Shooter</a></li>
-            <li><a href="#mp-resort">Resort Management Database</a></li>
-            <li><a href="#mp-docusafe">Document Management System</a></li>
-          </ol>
-        </div>
-        <div class="toc-group">
-          <h3>Machine problems (cont.)</h3>
-          <ol>
-            <li><a href="#mp-gearshift">GearShift Auto Rentals</a></li>
-            <li><a href="#mp-ccis">College Events Attendance App</a></li>
-            <li><a href="#mp-inventory">Inventory Management App</a></li>
-            <li><a href="#mp-iot">IoT Monitoring &amp; Control Dashboard</a></li>
-          </ol>
-        </div>
-        <div class="toc-group">
-          <h3>Capstone</h3>
-          <ol>
-            <li><a href="#capstone">Community-Based Reporting &amp; Response System</a></li>
-            <li><a href="#cap-discussion">Discussion of the features</a></li>
-            <li><a href="#cap-screens">Screenshots of the GUI</a></li>
-            <li><a href="#cap-software">Software used</a></li>
-            <li><a href="#cap-hardware">Hardware used</a></li>
-          </ol>
-        </div>
-        <div class="toc-group">
-          <h3>Seminars &amp; workshops</h3>
-          <ol>
-            <li><a href="#sem-agile">116th Agile Philippines Meetup</a></li>
-            <li><a href="#sem-digitaltransformation">Leading Digital Transformation</a></li>
-            <li><a href="#sem-powerbi">Power BI Fundamentals</a></li>
-            <li><a href="#sem-testautomation">Quality at the Speed of Innovation</a></li>
-            <li><a href="#sem-iot">IoT in Action · From Concept to Connection</a></li>
-            <li><a href="#sem-agentcamp">Global AI Manila AgentCamp 2026</a></li>
-            <li><a href="#sem-cloud">Head in the Clouds · AI &amp; the Cloud</a></li>
-            <li><a href="#sem-telco">Philippine Telecommunication Summit 2026</a></li>
-            <li><a href="#sem-web3">Proof of Effort · ERC-20 &amp; On-Chain Agents</a></li>
-          </ol>
-        </div>
-      </div>
-    </nav>
-
-    <!-- ============ SECTION 01 · MACHINE PROBLEMS ============ -->
-    <section id="machine-problems" class="section">
-      <div class="section-head">
-        <h2>Machine Problems</h2>
-      </div>
-      <p class="section-lead">These are course requirements from across the program, listed in roughly the order I took them. Some were solo projects and some were team finals, written in five different languages. Each one was built and defended for a specific subject.</p>
-
-      <!-- ---------- MP-01 : Multi-Cipher Console Program ---------- -->
-      <article class="mp" id="mp-cipher">
-        <div class="topic-eyebrow">Cryptography</div>
-        <div class="mp-head">
-          <h3>Multi-Cipher Console Program</h3>
-        </div>
-        <div class="mp-meta">
-          <span>IT129 · Information Assurance &amp; Security</span><span class="dot">·</span>
-          <span>C# (.NET console)</span><span class="dot">·</span>
-          <span>Team</span>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A menu-driven cryptography suite. It carries several classic ciphers written from scratch, plus one cipher the team designed itself, all built on a small reusable console menu framework. The framework (<span class="em">Menu</span> and <span class="em">Choice</span>) links each menu item to a label, a key, and a function. That keeps the interface separate from the algorithms, so a new cipher can be added without changing the menu code.</p>
-          <ul class="feat-list">
-            <li><b>Caesar cipher:</b> a letter shift by a number you choose, with encrypt, decrypt, and info options.</li>
-            <li><b>Vigenère cipher:</b> a keyword cipher that also prints the full Vigenère reference table.</li>
-            <li><b>XOR cipher:</b> a repeating-key XOR shown as hex, with the hex parsed back to bytes on decrypt.</li>
-            <li><b>Meguprazan cipher:</b> the group's own cipher, with matching encrypt and decrypt routines.</li>
-            <li><b>Reusable menu engine:</b> colored titles, descriptions, and hotkeys drive the whole app.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--web">
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/cipher-menu.png" alt="Multi-cipher main menu">
-              </div>
-              <figcaption><b>Main menu.</b> The console screen listing the ciphers and their hotkeys.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/cipher-vigenere.png" alt="Vigenère menu with an encryption run">
-              </div>
-              <figcaption><b>Vigenère.</b> The cipher submenu, then a sample message encrypted with a keyword.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">C#</span><span class="chip">.NET Console</span><span class="chip">Visual Studio 2022</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-02 : Python Cryptography Toolkit ---------- -->
-      <article class="mp" id="mp-pycrypto">
-        <div class="topic-eyebrow">Cryptography</div>
-        <div class="mp-head">
-          <h3>Python Cryptography Toolkit</h3>
-        </div>
-        <div class="mp-meta">
-          <span>IT190-4P · Cryptography</span><span class="dot">·</span>
-          <span>Python 3</span><span class="dot">·</span>
-          <span>Solo</span>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>Two related pieces of cryptography coursework: a hand-written classic-cipher tool, and a benchmark that compares modern ciphers. The first part (<span class="em">Lab1.py</span>) is a menu-driven Caesar and polyalphabetic cipher written from scratch. It works across the full printable ASCII range (codepoints 32 to 126, mod 95) and checks the input, handles negative shifts, and validates message length. The second part (<span class="em">FishTacos</span>) moves to library-grade ciphers and measures how fast they run.</p>
-          <ul class="feat-list">
-            <li><b>Ciphers from scratch:</b> Caesar and polyalphabetic encryption across all printable ASCII, not only A to Z.</li>
-            <li><b>Salsa20 against Blowfish:</b> a stream cipher next to a block cipher (CBC, with manual PKCS-style padding) using PyCryptodome, timed with <code>perf_counter()</code>.</li>
-            <li><b>Test harnesses:</b> several test files, including an interactive one, plus sample data.</li>
-            <li><b>Input validation:</b> checks on shift range and message length before it runs.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--web">
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/pycrypto-lab1.png" alt="Lab1 Caesar/polyalphabetic menu">
-              </div>
-              <figcaption><b>Lab1.</b> The Caesar and polyalphabetic menu with a sample encryption.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/pycrypto-benchmark.png" alt="AES, Blowfish and Salsa20 benchmark output">
-              </div>
-              <figcaption><b>FishTacos.</b> The cipher cascade check, then the AES, Blowfish, and Salsa20 timing results.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">Python 3</span><span class="chip">PyCryptodome</span><span class="chip">AES-256 (CBC)</span><span class="chip">Salsa20</span><span class="chip">Blowfish (CBC)</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-03 : Marine Adventures ---------- -->
-      <article class="mp" id="mp-marine">
-        <div class="mp-head">
-          <h3>Marine Adventures, 2D Shooter</h3>
-        </div>
-        <div class="mp-meta">
-          <span>Object-Oriented Programming</span><span class="dot">·</span>
-          <span>C# · WinForms (.NET 4.7.2)</span><span class="dot">·</span>
-          <span>Team · 2023</span><span class="dot">·</span>
-          <a href="https://github.com/JRADilag/Marine-Adventures" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A desktop 2D shooter built to practice object-oriented game design. It uses one class per game idea, with real-time collision and spawning, power-ups, a boss enemy, and saved high scores. <span class="em">Character</span> and <span class="em">Environment</span> act as shared base classes, and <span class="em">Player</span>, <span class="em">Enemy</span> (with a <code>Boss</code> version), <span class="em">Bullet</span>, <span class="em">PowerUps</span>, and <span class="em">Obstacles</span> build on them.</p>
-          <ul class="feat-list">
-            <li><b>Real-time gameplay:</b> movement, shooting, collision detection, and enemy spawning on a game loop.</li>
-            <li><b>Power-ups:</b> Health, Speed, and Attack pickups that change the player during a run.</li>
-            <li><b>Boss encounter:</b> a separate boss enemy set up apart from the normal waves.</li>
-            <li><b>Saved progress:</b> game state written to <code>gameSave.txt</code> and high scores added to <code>highScores.txt</code>.</li>
-            <li><b>Screen flow:</b> a main window, game window, end screen, and high-score screen.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--web">
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/marine-menu.png" alt="Marine Adventures main menu">
-              </div>
-              <figcaption><b>Main menu.</b> The title screen with New Game, Load, High score, and Exit.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/marine-gameplay.png" alt="Marine Adventures boss fight">
-              </div>
-              <figcaption><b>Gameplay.</b> The level 5 boss fight, loaded from a save, with the double-shot power-up active.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/marine-highscore.png" alt="Marine Adventures high score screen">
-              </div>
-              <figcaption><b>High scores.</b> The saved leaderboard after a run, with sample names. Captured under Mono on Linux, so the window controls look different from Windows.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">C#</span><span class="chip">WinForms</span><span class="chip">.NET Framework 4.7.2</span><span class="chip">Visual Studio</span><span class="chip">Git (PR workflow)</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-04 : Resort Management Database ---------- -->
-      <article class="mp" id="mp-resort">
-        <div class="topic-eyebrow">Schema design</div>
-        <div class="mp-head">
-          <h3>Resort Management Database</h3>
-        </div>
-        <div class="mp-meta">
-          <span>Database design</span><span class="dot">·</span>
-          <span>SQL (T-SQL DDL)</span><span class="dot">·</span>
-          <span>Team</span>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A relational schema design for a resort management system. This is a design deliverable (<span class="em">Statements.txt</span>) rather than a running app, and it is unfinished. Departments and Manager are written out with primary keys and a check constraint. Employees breaks off after two columns, so the file is a partial draft rather than a schema that would run.</p>
-          <ul class="feat-list">
-            <li><b>Departments:</b> the role is the primary key, with a <code>CHECK</code> constraint that limits roles to Accountant, Maintenance, or Reception, plus salary range and qualifications.</li>
-            <li><b>Manager and Employees:</b> Manager is keyed on <code>ManagerID</code>, and Employees carries a <code>ManagedBy</code> column pointing back at it. The link is implied by the column name only. No <code>FOREIGN KEY</code> is declared, and <code>ManagedBy</code> never gets a datatype.</li>
-            <li><b>Constraints first:</b> keys and checks written directly in the <code>CREATE TABLE</code> code as named <code>CONSTRAINT</code> clauses.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <p style="margin-bottom:14px;">This is a database design project with no application GUI. The screenshots below stand in for the schema code and its entity-relationship diagram.</p>
-          <div class="shot-grid shot-grid--web">
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/resort-erd.png" alt="Resort schema ERD">
-              </div>
-              <figcaption><b>ERD.</b> The Departments, Manager, and Employees tables, drawn from what the schema file declares.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/resort-ddl.png" alt="CREATE TABLE DDL">
-              </div>
-              <figcaption><b>DDL.</b> The T-SQL <code>CREATE</code> statements as the file has them, keys and checks included, Employees left unfinished.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">SQL (T-SQL)</span><span class="chip">SQL Server / SSMS</span><span class="chip">Relational modelling</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-05 : Document Management System ---------- -->
-      <article class="mp" id="mp-docusafe">
-        <div class="topic-eyebrow">Mobile · CRUD</div>
-        <div class="mp-head">
-          <h3>Document Management System, “DocuSafe”</h3>
-        </div>
-        <div class="mp-meta">
-          <span>IT140P · Web systems &amp; databases</span><span class="dot">·</span>
-          <span>Kotlin · PHP · MySQL</span><span class="dot">·</span>
-          <span>Solo</span>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A document manager for personal documents: an Android app in Kotlin and Jetpack Compose on top of a PHP and MySQL backend. It tracks expiry dates, handles user login, and supports full create, read, update, and delete, including the files themselves. Users log in against a <span class="em">users</span> table with <code>password_verify()</code> and bcrypt-hashed passwords. Documents, and the file data, live in a <span class="em">docusafe</span> table as BLOBs. The project grew from an earlier records-only lab into the finished app.</p>
-          <ul class="feat-list">
-            <li><b>Secure login:</b> bcrypt-hashed passwords and prepared statements throughout.</li>
-            <li><b>File storage:</b> uploads saved as BLOBs and streamed back when requested.</li>
-            <li><b>Expiry tracking:</b> each document has an expiry date alongside its type and timestamps.</li>
-            <li><b>Full CRUD and search:</b> add, edit, delete, and search documents per user.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--mobile">
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/docusafe-login.png" alt="DocuSafe login">
-              </div>
-              <figcaption><b>Login.</b> Sign-in checked against bcrypt-hashed passwords.</figcaption>
-            </figure>
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/docusafe-dashboard.png" alt="DocuSafe document dashboard">
-              </div>
-              <figcaption><b>Dashboard.</b> Stored documents with their expiry dates, soonest first. Sample data shown.</figcaption>
-            </figure>
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/docusafe-upload.png" alt="DocuSafe upload">
-              </div>
-              <figcaption><b>Upload.</b> Name, type, and expiry date, then the file, which is saved as a BLOB through a prepared insert.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">XAMPP / Apache</span><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Ktor</span><span class="chip">bcrypt</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-06 : GearShift Auto Rentals ---------- -->
-      <article class="mp" id="mp-gearshift">
-        <div class="topic-eyebrow">Web</div>
-        <div class="mp-head">
-          <h3>GearShift Auto Rentals, Car-Rental Web App</h3>
-        </div>
-        <div class="mp-meta">
-          <span>Web applications</span><span class="dot">·</span>
-          <span>ASP.NET Web Forms · C# · MS Access</span><span class="dot">·</span>
-          <span>Team</span>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A group final that builds a full car-rental site: public marketing pages, customer accounts, a car fleet you can browse and book, and an admin back office. It uses classic Web Forms, where each screen is an <code>.aspx</code> page with an <code>.aspx.cs</code> code-behind, grouped by area. Data is stored in a Microsoft Access database.</p>
-          <ul class="feat-list">
-            <li><b>Separate areas by role:</b> Auth (sign-up, login, profile), Fleet, User, Admin, and the public Home area.</li>
-            <li><b>Browse and book:</b> view the fleet, open a car's details, and schedule a rental.</li>
-            <li><b>Customer bookings:</b> a view of the customer's own reservations.</li>
-            <li><b>Admin office:</b> manage every reservation and user account.</li>
-            <li><b>Access database:</b> <code>GearShiftAutoRentals.accdb</code>, with JSON handled by Newtonsoft.Json.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--web">
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/gearshift-home.png" alt="GearShift home page">
-              </div>
-              <figcaption><b>Home.</b> The public landing page.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/gearshift-fleet.png" alt="GearShift fleet browse">
-              </div>
-              <figcaption><b>Fleet.</b> The car grid, where each card opens that car's detail page. Sample cars shown.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/gearshift-schedule.png" alt="GearShift booking dialog with start and end dates">
-              </div>
-              <figcaption><b>Schedule.</b> The booking dialog on a car's detail page, with the rental dates filled in.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/gearshift-admin.png" alt="GearShift admin bookings with approve and deny buttons">
-              </div>
-              <figcaption><b>Admin.</b> Every booking with Approve and Deny, and the balance still due. Sample data, captured under Mono on Linux with the Access data moved to SQLite.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">ASP.NET Web Forms</span><span class="chip">C#</span><span class="chip">.NET 4.8.1</span><span class="chip">Microsoft Access</span><span class="chip">Newtonsoft.Json</span><span class="chip">Visual Studio</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-07 : College Events Attendance App ---------- -->
-      <article class="mp" id="mp-ccis">
-        <div class="mp-head">
-          <h3>College Events Attendance App</h3>
-        </div>
-        <div class="mp-meta">
-          <span>Database Fundamentals · final</span><span class="dot">·</span>
-          <span>Xamarin.Android (C#) · PHP · Oracle</span><span class="dot">·</span>
-          <span>Team</span><span class="dot">·</span>
-          <a href="https://github.com/JRADilag/CCISEventsAttendance" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A native Android app for creating college (CCIS) events and recording attendance. It was the final project for Database Fundamentals, built by a team with a real pull-request workflow and full git history. The Android UI has one Activity per screen. All data access goes through a single <span class="em">DatabaseHander</span> class that calls PHP scripts over HTTP, backed by an Oracle database through OCI8.</p>
-          <ul class="feat-list">
-            <li><b>Event lifecycle:</b> create, edit, and manage events from their own screens.</li>
-            <li><b>Attendance:</b> record who attended an event, read back through an Oracle view.</li>
-            <li><b>Native app with an enterprise database:</b> Xamarin.Android talking to Oracle through a PHP layer.</li>
-            <li><b>Team workflow:</b> merged pull requests with a public history.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--mobile">
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/ccis-login.png" alt="CCIS login">
-              </div>
-              <figcaption><b>Login.</b> Sign-in and entry to the app.</figcaption>
-            </figure>
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/ccis-admin-home.png" alt="CCIS admin home">
-              </div>
-              <figcaption><b>Admin home.</b> The organizer's home screen with the attendance dashboards.</figcaption>
-            </figure>
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/ccis-create-event.png" alt="CCIS create event">
-              </div>
-              <figcaption><b>Create event.</b> The form for a new CCIS event.</figcaption>
-            </figure>
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/ccis-attendance.png" alt="CCIS attendance list with event picker">
-              </div>
-              <figcaption><b>Attendance.</b> Attendees with their events, picked through the event filter. Sample data from a stand-in for the Oracle backend, rebuilt with .NET for Android to run on Linux.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">Xamarin.Android (C#)</span><span class="chip">MonoAndroid 13.0</span><span class="chip">PHP</span><span class="chip">Oracle Database (OCI8)</span><span class="chip">XAMPP</span><span class="chip">Visual Studio 2022</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-08 : Inventory Management App ---------- -->
-      <article class="mp" id="mp-inventory">
-        <div class="topic-eyebrow">Mobile</div>
-        <div class="mp-head">
-          <h3>Inventory Management App</h3>
-        </div>
-        <div class="mp-meta">
-          <span>Mobile application development</span><span class="dot">·</span>
-          <span>Xamarin.Android (C#) · PHP REST · MySQL</span><span class="dot">·</span>
-          <span>Team</span>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A native Android inventory app with user accounts, backed by a custom PHP REST API over MySQL. The code keeps the UI and the data cleanly apart: each feature pairs an <code>Activity</code> (the screen) with a <code>Handler</code> (the API call). Inventory is scoped to each user, and item types come from a bundled catalog.</p>
-          <ul class="feat-list">
-            <li><b>Accounts:</b> register and log in against the REST API.</li>
-            <li><b>Full CRUD:</b> add, update, and delete items, plus search and sort.</li>
-            <li><b>Activity and Handler design:</b> screens kept separate from the code that calls the API.</li>
-            <li><b>Per-user data:</b> an <code>itemsTable</code> scoped by owner, with types from an XML catalog (Clothing, Food, Technology, Other).</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--mobile">
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/inventory-welcome.png" alt="Inventory login screen">
-              </div>
-              <figcaption><b>Welcome.</b> Login and registration.</figcaption>
-            </figure>
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/inventory-list.png" alt="Inventory list with search and sort">
-              </div>
-              <figcaption><b>List.</b> The user's items with search and a type filter. Sample data shown.</figcaption>
-            </figure>
-            <figure class="shot shot--mobile">
-              <div class="shot-frame">
-                <img src="screenshots/inventory-additem.png" alt="Inventory add/update item">
-              </div>
-              <figcaption><b>Add or update.</b> The item form with a type picker. Rebuilt with .NET for Android to run on Linux.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">Xamarin.Android (C#)</span><span class="chip">MonoAndroid 13.0</span><span class="chip">PHP REST API</span><span class="chip">MySQL</span><span class="chip">XAMPP</span><span class="chip">Visual Studio</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------- MP-09 : IoT Monitoring & Control Dashboard ---------- -->
-      <article class="mp" id="mp-iot">
-        <div class="topic-eyebrow">IoT</div>
-        <div class="mp-head">
-          <h3>IoT Monitoring &amp; Control Dashboard</h3>
-        </div>
-        <div class="mp-meta">
-          <span>IT155P · IoT / full-stack</span><span class="dot">·</span>
-          <span>Next.js 16 · React 19 · Supabase · Wemos</span><span class="dot">·</span>
-          <span>Team · 2024</span>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Discussion of the features</div>
-          <p>A prepaid RFID parking-card system with built-in environmental monitoring, and the most recent stack in this set. An RFID-equipped Wemos (ESP8266) reads parking cards, logs each vehicle's entry and exit, and reports temperature and humidity from a DHT sensor. A Next.js dashboard manages the cards, balances, and parking logs, and a mobile client shows the sensor readings and controls an LED on the device. The project has three tiers: PHP endpoints that the microcontroller calls, PHP endpoints for a mobile client, and the Next.js website backed by Supabase.</p>
-          <ul class="feat-list">
-            <li><b>Prepaid cards:</b> issue an RFID card with a random ID and a starting balance, then top it up.</li>
-            <li><b>Entry and exit billing:</b> parking logs with automatic timestamps and a calculated total.</li>
-            <li><b>Live sensor data:</b> the device sends DHT temperature and humidity readings to the backend, and the mobile client reads the latest values.</li>
-            <li><b>LED and switch:</b> the mobile client turns an LED on the device on or off and reads the state of a switch on the device.</li>
-            <li><b>Management UI:</b> an App Router dashboard with card and log tables (shadcn/ui and TanStack Table) that talks to Supabase directly.</li>
-          </ul>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Screenshots of the GUI</div>
-          <div class="shot-grid shot-grid--web">
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/iot-dashboard.png" alt="IoT dashboard cards and logs">
-              </div>
-              <figcaption><b>Dashboard.</b> Card holders and parking logs.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/iot-createcard.png" alt="Create RFID card">
-              </div>
-              <figcaption><b>Create card.</b> Issue a prepaid RFID card.</figcaption>
-            </figure>
-            <figure class="shot shot--web">
-              <div class="shot-frame">
-                <img src="screenshots/iot-topup.png" alt="Card balances table">
-              </div>
-              <figcaption><b>Top-up.</b> The balance list for every issued card. The top-up itself is written by the device endpoint. Sample data shown.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Software used</div>
-          <div class="chips">
-            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS v4</span><span class="chip">shadcn/ui</span><span class="chip">TanStack Table</span><span class="chip">Supabase (Postgres)</span><span class="chip">PHP</span><span class="chip">MySQL</span>
-          </div>
-        </div>
-
-        <div class="subblock">
-          <div class="subblock-label">Hardware used</div>
-          <div class="chips">
-            <span class="chip chip--hw">Wemos D1 (ESP8266)</span><span class="chip chip--hw">RFID reader (RC522)</span><span class="chip chip--hw">RFID cards</span><span class="chip chip--hw">DHT temp/humidity sensor</span><span class="chip chip--hw">LED</span><span class="chip chip--hw">Relay / switch module</span>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============ SECTION 02 · CAPSTONE ============ -->
-    <section id="capstone" class="section">
-      <div class="section-head">
-        <h2>Capstone Project</h2>
-      </div>
-
-      <div class="capstone-hero">
-        <h3 class="capstone-title">Community-Based Reporting &amp; Response System</h3>
-        <p class="capstone-sub">A community-based reporting and response system with geotagging for City Disaster Risk Reduction and Management Offices (CDRRMOs). It was designed and built as an academic project, with the Biñan City CDRRMO as the model case, so the same approach could be reused by other Philippine LGUs.</p>
-
-        <div class="authorcard">
-          <div class="row"><div class="k">authors</div><div class="v">Juan Raphael A. Dilag · Miguel Joseph M. Medina · Gian Ludvig L. Reyes</div></div>
-          <div class="row"><div class="k">adviser</div><div class="v">Leonnel D. De Mesa</div></div>
-          <div class="row"><div class="k">institution</div><div class="v">Mapúa Malayan Colleges Laguna · College of Computer &amp; Information Science</div></div>
-          <div class="row"><div class="k">model locale</div><div class="v">Biñan City CDRRMO</div></div>
-          <div class="row"><div class="k">architecture</div><div class="v accent">4 layers · 3 apps and an admin portal on a shared Supabase backend</div></div>
-        </div>
-      </div>
-
-      <!-- ---------- Capstone : Discussion ---------- -->
-      <div class="subblock" id="cap-discussion">
-        <div class="subblock-label">Discussion of the features</div>
-        <p>The system is designed to update how an LGU disaster office handles incident reports and emergency dispatch, replacing phone-hotline reporting, paper logbooks, and radio dispatch with a real-time system that works across web and mobile. Phone-based reporting often gives incomplete details, wrong locations, and slow response. The command center has no single view, and field responders have no digital navigation or clear way to report back. Each app below solves one of these problems. They all share one Supabase backend, built in four layers (presentation, application, business, and data), with PostGIS handling the map and routing data.</p>
-
-        <div class="iface">
-          <h4>Citizen Mobile Application <span class="badge">React Native · Expo</span></h4>
-          <p>The public app for sending structured, geotagged reports with photos and video. Before a citizen can report, the app requires a few steps: email and phone verification, then government-ID verification (OCR reads the name, address, and date of birth) to cut down on fake reports, admin approval, and TOTP MFA at login. Reports are split into Emergency (dispatched right away) and Non-Emergency or community issues (sent to city departments). Each report picks up the phone's GPS location and any photos or video, and the citizen can track the assigned responder and confirm when the issue is resolved. A directory of local hotlines gives a quick-call option.</p>
-        </div>
-
-        <div class="iface">
-          <h4>CDRRMO Admin Web Portal <span class="badge">Next.js · Mapbox</span></h4>
-          <p>The command-center dashboard. New reports appear on a Mapbox map in real time through Supabase WebSocket listeners, split into emergency and non-emergency queues and sorted by type (Fire, Medical, Traffic, Police, Weather), each with its own urgency animation. Operators check reports, assign them to specific field units (which links the report to a responder), and watch analytics on how often incidents happen, where, and how fast they are handled. They can also push public advisories to citizens' phones and create responder accounts outside the public sign-up.</p>
-        </div>
-
-        <div class="iface">
-          <h4>Responder Mobile Application <span class="badge">React Native · Expo</span></h4>
-          <p>The app for responders in the field. A real-time feed delivers assignments with the full context: media, category, and citizen details. Built-in maps give turn-by-turn directions to the exact coordinates. A one-tap status update (En Route, On Scene, Resolved) updates both the admin dashboard and the citizen right away. While en route, the app streams live GPS back to the command center.</p>
-        </div>
-
-        <div class="callout">
-          <div class="eyebrow">Security &amp; data privacy</div>
-          <p>Built to follow the Philippine Data Privacy Act of 2012 (RA 10173). It uses AES-256 to encrypt personal data at rest and SSL/TLS in transit. Access is controlled by role through Supabase Row-Level Security, which separates the citizen, pending_citizen, responder, and operator accounts. Operators and responders must use MFA. Input validation and rate limiting help block SQL injection and cross-site scripting.</p>
-        </div>
-
-        <div class="callout">
-          <div class="eyebrow">Methodology &amp; evaluation</div>
-          <p>Built with Agile Scrum in one-week sprints, tracked in GitHub Projects. Work was done on feature branches and merged through pull requests with peer review. Testing ran throughout each sprint and covered unit and integration tests, end-to-end runs from citizen to responder, cross-platform and map testing, load and stress tests, and security scans. This was followed by usability testing with 20 participants using the System Usability Scale, and User Acceptance Testing with 65 participants working through simulated real scenarios.</p>
-        </div>
-      </div>
-
-      <!-- ---------- Capstone : Screenshots ---------- -->
-      <div class="subblock" id="cap-screens">
-        <div class="subblock-label">Screenshots of the GUI</div>
-
-        <div class="shot-group-title"><span class="badge">Citizen app</span> Reporting &amp; verification</div>
-        <div class="shot-grid shot-grid--mobile">
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-citizen-onboarding.png" alt="Citizen app welcome screen with sign-in and create account">
-            </div>
-            <figcaption><b>Onboarding.</b> The welcome screen. Sign-up is checked by Turnstile, and login uses MFA.</figcaption>
-          </figure>
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-citizen-idverify.png" alt="Government ID verification steps">
-            </div>
-            <figcaption><b>ID verification.</b> The Didit check: ID capture, a selfie liveness test, then review.</figcaption>
-          </figure>
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-citizen-report.png" alt="Citizen incident report form">
-            </div>
-            <figcaption><b>Report.</b> The geotagged report form with media.</figcaption>
-          </figure>
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-citizen-tracking.png" alt="Report status progression with live map link">
-            </div>
-            <figcaption><b>Tracking.</b> The report moving from Pending to Dispatch, with a link to the live map of the responder.</figcaption>
-          </figure>
-        </div>
-
-        <div class="shot-group-title"><span class="badge">Admin portal</span> Command center</div>
-        <div class="shot-grid shot-grid--web">
-          <figure class="shot shot--web">
-            <div class="shot-frame">
-              <img src="screenshots/cap-admin-map.png" alt="Real-time incident map">
-            </div>
-            <figcaption><b>Triage map.</b> The live Mapbox view of incoming reports.</figcaption>
-          </figure>
-          <figure class="shot shot--web">
-            <div class="shot-frame">
-              <img src="screenshots/cap-admin-dispatch.png" alt="Portal dashboard with the incident queue">
-            </div>
-            <figcaption><b>Dashboard.</b> The incident queue, where each report is checked and a unit assigned through Manage.</figcaption>
-          </figure>
-          <figure class="shot shot--web">
-            <div class="shot-frame">
-              <img src="screenshots/cap-admin-analytics.png" alt="Analytics dashboard">
-            </div>
-            <figcaption><b>Analytics.</b> Frequency, location, and response times.</figcaption>
-          </figure>
-        </div>
-
-        <div class="shot-group-title"><span class="badge">Responder app</span> Field response</div>
-        <div class="shot-grid shot-grid--mobile">
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-responder-feed.png" alt="Dispatch feed">
-            </div>
-            <figcaption><b>Feed.</b> Real-time incoming assignments.</figcaption>
-          </figure>
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-responder-details.png" alt="Incident details">
-            </div>
-            <figcaption><b>Details.</b> Full context: media, category, and location.</figcaption>
-          </figure>
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-responder-nav.png" alt="Turn-by-turn navigation">
-            </div>
-            <figcaption><b>Navigation.</b> Turn-by-turn routing to the incident.</figcaption>
-          </figure>
-          <figure class="shot shot--mobile">
-            <div class="shot-frame">
-              <img src="screenshots/cap-responder-status.png" alt="Assignment marked On Scene with a Resolve button">
-            </div>
-            <figcaption><b>Status.</b> One-tap En Route, On Scene, or Resolved.</figcaption>
-          </figure>
-        </div>
-
-        <div class="shot-group-title"><span class="badge">Landing</span> Public site</div>
-        <div class="shot-grid shot-grid--web">
-          <figure class="shot shot--web">
-            <div class="shot-frame">
-              <img src="screenshots/cap-landing.png" alt="Public landing page">
-            </div>
-            <figcaption><b>Landing.</b> The public information site for the system.</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- ---------- Capstone : Software ---------- -->
-      <div class="subblock" id="cap-software">
-        <div class="subblock-label">Software used</div>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <span class="k">Backend / data</span>
-            <div class="chips">
-              <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">PostGIS</span><span class="chip">Supabase Auth</span><span class="chip">Row-Level Security</span><span class="chip">Edge Functions</span><span class="chip">Realtime (WebSockets)</span><span class="chip">Storage buckets</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <span class="k">Admin web</span>
-            <div class="chips">
-              <span class="chip">Next.js (App Router)</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">Mapbox GL JS</span><span class="chip">Lucide</span><span class="chip">Sonner</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <span class="k">Mobile apps</span>
-            <div class="chips">
-              <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Expo Router</span><span class="chip">NativeWind</span><span class="chip">React Navigation</span><span class="chip">react-native-maps</span><span class="chip">expo-location</span><span class="chip">expo-notifications</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <span class="k">Identity / security</span>
-            <div class="chips">
-              <span class="chip">Didit ID verification (OCR)</span><span class="chip">Cloudflare Turnstile</span><span class="chip">TOTP MFA</span><span class="chip">AES-256</span><span class="chip">SSL/TLS</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <span class="k">Process / tooling</span>
-            <div class="chips">
-              <span class="chip">Git</span><span class="chip">GitHub Projects</span><span class="chip">Agile Scrum</span><span class="chip">Jest</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ---------- Capstone : Hardware ---------- -->
-      <div class="subblock" id="cap-hardware">
-        <div class="subblock-label">Hardware used</div>
-        <p style="margin-bottom:14px;">The system is software that runs on standard devices and cloud servers. The hardware below is what it relies on and was tested on, not anything custom-built.</p>
-        <div class="chips">
-          <span class="chip chip--hw">Android smartphones (citizen &amp; responder apps)</span><span class="chip chip--hw">iOS devices (cross-platform target)</span><span class="chip chip--hw">Device GPS / location sensor</span><span class="chip chip--hw">Device camera (media &amp; ID capture)</span><span class="chip chip--hw">Development workstations</span><span class="chip chip--hw">Cloud servers (Supabase-managed PostgreSQL)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SECTION 03 · SEMINARS & WORKSHOPS ============ -->
-    <section id="seminars" class="section">
-      <div class="section-head">
-        <h2>Seminars &amp; Workshops</h2>
-      </div>
-      <p class="section-lead">Nine technical seminars and workshops I attended for IT180L across my final year, ordered by how closely they relate to business analysis and project delivery. Each entry is a short summary of what it covered and the takeaway I drew from it.</p>
-
-      <div class="sem-list">
-
-        <!-- ---------- 116th Agile Philippines Meetup ---------- -->
-        <article class="sem" id="sem-agile">
-          <div class="topic-eyebrow">Agile &amp; delivery</div>
-          <div class="mp-head">
-            <h3>116th Agile Philippines Meetup</h3>
-          </div>
-          <div class="mp-meta">
-            <span>Agile Philippines · Brillantes &amp; Escañan</span><span class="dot">·</span>
-            <span>Feb 20, 2026</span><span class="dot">·</span>
-            <span>Community meetup</span>
-          </div>
-          <p class="sem-body">The 116th run of the long-running Agile Philippines meetup, held at GCash's BGC office. A community night for Agile practitioners, from Scrum Masters and developers to project managers and students, to swap notes on how teams run software delivery day to day rather than how the framework says they should.</p>
-          <!-- draft takeaway from event content and BA/capstone context; confirm or replace -->
-          <p class="sem-take"><b>Takeaway.</b> Hearing working Scrum Masters and project managers talk through where Agile bends under real deadlines was more useful than any by-the-book version of it. It maps straight onto how I work as a business analyst between users and engineers, and onto how my capstone team ran its sprints.</p>
-        </article>
-
-        <!-- ---------- Leading Digital Transformation ---------- -->
-        <article class="sem" id="sem-digitaltransformation">
-          <div class="topic-eyebrow">Trust &amp; security</div>
-          <div class="mp-head">
-            <h3>Leading Digital Transformation</h3>
-          </div>
-          <div class="mp-meta">
-            <span>JC Principe · CITO / CISO / DPO</span><span class="dot">·</span>
-            <span>Jun 3, 2026</span><span class="dot">·</span>
-            <span>Industry lecture</span>
-          </div>
-          <p class="sem-body">A C-level view of putting cloud, big data, AI, and IoT to work inside real business processes, with examples across banking, healthcare, retail, and agriculture, and a frank look at legacy systems and data privacy. The parts on protecting sensitive personal data in banking and healthcare landed as a genuine wake-up call.</p>
-          <p class="sem-take"><b>Takeaway.</b> Technology does not change things on its own; people using it do. The job is aligning a technical solution with the actual community or business problem, which is exactly what my Biñan City capstone is trying to do.</p>
-        </article>
-
-        <!-- ---------- Power BI Fundamentals ---------- -->
-        <article class="sem" id="sem-powerbi">
-          <div class="topic-eyebrow">Data &amp; visualization</div>
-          <div class="mp-head">
-            <h3>Power BI Fundamentals</h3>
-          </div>
-          <div class="mp-meta">
-            <span>Florante Sangrenes · PUP</span><span class="dot">·</span>
-            <span>Hands-on data lab</span>
-          </div>
-          <p class="sem-body">A hands-on lab on business intelligence: importing and cleaning messy data with Power Query, building relational star-schema models, writing basic DAX, and assembling interactive dashboards that tell a data story. When the desktop app would not run on my Linux laptop, I switched to the web version and kept up.</p>
-          <p class="sem-take"><b>Takeaway.</b> Generating incident data is pointless unless someone can see it. The lab gave me concrete ideas for the capstone, like heat maps and response-time tracking that local officials can read at a glance.</p>
-        </article>
-
-        <!-- ---------- Quality at the Speed of Innovation ---------- -->
-        <article class="sem" id="sem-testautomation">
-          <div class="topic-eyebrow">QA &amp; testing</div>
-          <div class="mp-head">
-            <h3>Quality at the Speed of Innovation</h3>
-          </div>
-          <div class="mp-meta">
-            <span>Tricentis / AIDT · Elbert Guintivano</span><span class="dot">·</span>
-            <span>Mar 13, 2026</span><span class="dot">·</span>
-            <span>Lecture</span>
-          </div>
-          <p class="sem-body">A session on continuous testing and how AI-augmented platforms automate end-to-end testing to manage risk and speed up enterprise releases. It made the case that shipping code fast is worthless if the code is broken or insecure.</p>
-          <p class="sem-take"><b>Takeaway.</b> I came away wary of fully closed-loop automation, where one AI writes the code and another tests it. Human verification is still the anchor of real quality assurance.</p>
-        </article>
-
-        <!-- ---------- IoT in Action ---------- -->
-        <article class="sem" id="sem-iot">
-          <div class="topic-eyebrow">IoT &amp; hardware</div>
-          <div class="mp-head">
-            <h3>IoT in Action · From Concept to Connection</h3>
-          </div>
-          <div class="mp-meta">
-            <span>AWS Cloud Club PUP · John Paul C.</span><span class="dot">·</span>
-            <span>Jan 27, 2026</span><span class="dot">·</span>
-            <span>Competitive workshop</span><span class="dot">·</span>
-            <span class="sem-win">Champion</span>
-          </div>
-          <p class="sem-body">A hands-on IoT competition run as a timed race. Teams moved through rotational stations to assemble microcontrollers, wire up sensors, and connect the devices to AWS, taking a bare concept through to a live, working build. Short talks set up the state of IoT and how AWS handles the cloud side of connected devices. My team won it.</p>
-          <!-- draft takeaway from event content and past IoT work; confirm or replace -->
-          <p class="sem-take"><b>Takeaway.</b> The race rewarded getting the hardware, the firmware, and the cloud link working together against a clock, not any one piece on its own. It lined up with the IoT builds I have already done, and it was a good reminder that a connected system only counts once every layer talks to the next.</p>
-        </article>
-
-        <!-- ---------- Global AI Manila AgentCamp ---------- -->
-        <article class="sem" id="sem-agentcamp">
-          <div class="topic-eyebrow">AI &amp; agents</div>
-          <div class="mp-head">
-            <h3>Global AI Manila AgentCamp 2026</h3>
-          </div>
-          <div class="mp-meta">
-            <span>Global AI Manila · Ziggy Zulueta</span><span class="dot">·</span>
-            <span>Feb 20, 2026</span><span class="dot">·</span>
-            <span>Hands-on workshop</span>
-          </div>
-          <p class="sem-body">A hands-on workshop on designing, building, and deploying intelligent agents with the Microsoft Agent Framework, using GitHub Workspaces and Azure to provision the environments. I built and deployed a working agent, one that orders pizza through an MCP server, ahead of the room, working through dependency and path errors in the provided scripts as I went.</p>
-          <p class="sem-take"><b>Takeaway.</b> The real skill on show was not the framework but reading error logs and fixing configs under time pressure. Debugging a broken setup quickly matters more than knowing the theory cold.</p>
-        </article>
-
-        <!-- ---------- Head in the Clouds ---------- -->
-        <article class="sem" id="sem-cloud">
-          <div class="topic-eyebrow">AI &amp; cloud</div>
-          <div class="mp-head">
-            <h3>Head in the Clouds · How AI Transforms Cloud Computing</h3>
-          </div>
-          <div class="mp-meta">
-            <span>Mapúa MCL CCIS Student Council · Bryl Kezter Lim</span><span class="dot">·</span>
-            <span>Jul 4, 2026</span><span class="dot">·</span>
-            <span>Seminar &amp; Q&amp;A</span>
-          </div>
-          <p class="sem-body">A seminar built on the premise that every AI breakthrough rests on a cloud foundation, working through how AI is reshaping cloud technologies, how those technologies power modern applications, and where the openings are for the next wave of tech professionals. The speaker's own track record, from shipping consumer apps to running a large developer community, kept it grounded in practice.</p>
-          <p class="sem-take"><b>Takeaway.</b> AI is a powerful tool when it is used well: not leaned on to replace what you can already do, but used to amplify it. Over-reliance is the failure mode; amplification is the point.</p>
-        </article>
-
-        <!-- ---------- Philippine Telecommunication Summit ---------- -->
-        <article class="sem" id="sem-telco">
-          <div class="topic-eyebrow">Infrastructure &amp; connectivity</div>
-          <div class="mp-head">
-            <h3>Philippine Telecommunication Summit 2026</h3>
-          </div>
-          <div class="mp-meta">
-            <span>DICT</span><span class="dot">·</span>
-            <span>Feb 5, 2026</span><span class="dot">·</span>
-            <span>Panels &amp; industry Q&amp;A</span>
-          </div>
-          <p class="sem-body">A summit on the future of Philippine connectivity: 5G expansion, fiber deployment, digital infrastructure, and legislation like the Konektadong Pinoy Act and the National Digital Connectivity Plan. The throughline for me was that even good code depends on physical network infrastructure actually reaching the user.</p>
-          <p class="sem-take"><b>Takeaway.</b> It exposed a real weakness in my capstone's assumption of stable 5G or WiFi. It pushed me to design for offline fallbacks, like standard phone routing, in areas with poor connectivity.</p>
-        </article>
-
-        <!-- ---------- Proof of Effort ---------- -->
-        <article class="sem" id="sem-web3">
-          <div class="topic-eyebrow">Trust &amp; security</div>
-          <div class="mp-head">
-            <h3>Proof of Effort · ERC-20 &amp; On-Chain AI Agents</h3>
-          </div>
-          <div class="mp-meta">
-            <span>Danielle Meer</span><span class="dot">·</span>
-            <span>Mar 14, 2026</span><span class="dot">·</span>
-            <span>Lecture &amp; gamified lab</span>
-          </div>
-          <p class="sem-body">An introduction to Web3, blockchain architecture, and decentralized finance, with a gamified platform where we interacted with smart contracts, pulled testnet tokens from a faucet, and saw how ERC-20 tokens work. It set a decentralized, immutable-ledger model of trust against the centralized relational databases I am used to.</p>
-          <p class="sem-take"><b>Takeaway.</b> A humbling reminder of how wide this field is and how much continuous learning it takes. A tamper-proof public ledger is a genuinely interesting design option for securing public-sector data.</p>
-        </article>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer id="contact" class="site">
-    <div class="inner">
-      <div class="section-head" style="margin-bottom:28px;"><span class="section-num">↩</span><h2>Back to the portfolio</h2></div>
-      <p class="lead">This page lists the academic software. For the professional side, including the BA and project management internship, the delivery tooling, and the capstone written up as a case study, head back to the main portfolio.</p>
-      <div class="contact-row">
-        <a href="index.html" class="btn btn-primary btn-md">← Main portfolio</a>
-        <a href="documents/Juan_Raphael_Dilag_Resume.pdf" download class="btn btn-outline btn-md">Download résumé ↓</a>
-        <a href="https://github.com/JRADilag" target="_blank" rel="noopener" class="btn btn-outline btn-md">github.com/JRADilag</a>
-        <a href="mailto:juanraphaeldilag@gmail.com" class="btn btn-outline btn-md">Email</a>
-      </div>
-      <div class="foot-meta">
-        <span>© 2026 Juan Raphael A. Dilag · raphaeldilag.xyz</span>
-        <span>Calamba City, Laguna · Philippines</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="coursework.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-header">
+<a class="brand" href="index.html">Raphael Dilag</a>
+<nav aria-label="Main" class="site-nav">
+<a href="index.html">Portfolio</a>
+<a href="#machine-problems">Machine problems</a>
+<a href="#capstone">Capstone</a>
+<a href="#seminars">Seminars</a>
+<a href="documents/Juan_Raphael_Dilag_Resume.pdf">Résumé (PDF)</a>
+</nav>
+</header>
+<main id="main">
+
+<section class="page-hero" id="top">
+<h1>Coursework and capstone</h1>
+<div class="intro">
+<p>The software I built as coursework across four years of my degree. It ranges from early console programs to a final-year capstone, a reporting and response system designed around how a city disaster response office works.</p>
+<p>There are nine machine problems here, written in C#, Python, Kotlin, PHP, SQL, and the TypeScript and React stack. They include console tools, desktop and mobile apps, database-driven web apps, and one full IoT build that runs from the hardware to the cloud. The capstone is a larger system: a real-time reporting and response platform for a local government unit, made up of several apps. Every entry below follows the same layout. First a look at the features, then screenshots of the GUI, then the software used, and the hardware where it applies. A final section, separate from the software, logs the technical seminars and workshops I attended for IT180L, each as a short summary with the takeaway I drew from it.</p>
+</div>
+<div class="hero-rows"><div class="row"><div class="row-label">Program</div><div class="row-body">BS Information Technology (Cybersecurity)</div></div><div class="row"><div class="row-label">School</div><div class="row-body">Mapúa Malayan Colleges Laguna, College of Computer &amp; Information Science</div></div><div class="row"><div class="row-label">Years</div><div class="row-body">First year to fourth year, graduating 2026</div></div><div class="row"><div class="row-label">On this page</div><div class="row-body">9 machine problems and 1 capstone system (3 apps and a portal)</div></div></div>
+</section>
+
+<nav aria-label="Contents" class="toc">
+<h2>Contents</h2>
+<div class="toc-groups">
+<div class="toc-group">
+<h3>Machine problems</h3>
+<ol>
+<li><a href="#mp-cipher">Multi-Cipher Console Program</a></li>
+<li><a href="#mp-pycrypto">Python Cryptography Toolkit</a></li>
+<li><a href="#mp-marine">Marine Adventures, 2D Shooter</a></li>
+<li><a href="#mp-resort">Resort Management Database</a></li>
+<li><a href="#mp-docusafe">Document Management System</a></li>
+<li><a href="#mp-gearshift">GearShift Auto Rentals</a></li>
+<li><a href="#mp-ccis">College Events Attendance App</a></li>
+<li><a href="#mp-inventory">Inventory Management App</a></li>
+<li><a href="#mp-iot">IoT Monitoring and Control Dashboard</a></li></ol>
+</div>
+
+<div class="toc-group">
+<h3>Capstone</h3>
+<ol>
+<li><a href="#capstone">Community-Based Reporting and Response System</a></li>
+<li><a href="#cap-discussion">Discussion of the features</a></li>
+<li><a href="#cap-screens">Screenshots of the GUI</a></li>
+<li><a href="#cap-software">Software used</a></li>
+<li><a href="#cap-hardware">Hardware used</a></li>
+</ol>
+</div>
+<div class="toc-group">
+<h3>Seminars and workshops</h3>
+<ol>
+<li><a href="#sem-agile">116th Agile Philippines Meetup</a></li>
+<li><a href="#sem-digitaltransformation">Leading Digital Transformation</a></li>
+<li><a href="#sem-powerbi">Power BI Fundamentals</a></li>
+<li><a href="#sem-testautomation">Quality at the Speed of Innovation</a></li>
+<li><a href="#sem-iot">IoT in Action: From Concept to Connection</a></li>
+<li><a href="#sem-agentcamp">Global AI Manila AgentCamp 2026</a></li>
+<li><a href="#sem-cloud">Head in the Clouds: AI and the Cloud</a></li>
+<li><a href="#sem-telco">Philippine Telecommunication Summit 2026</a></li>
+<li><a href="#sem-web3">Proof of Effort: ERC-20 and On-Chain Agents</a></li>
+</ol>
+</div>
+</div>
+</nav>
+
+<section class="section" id="machine-problems">
+<h2>Machine problems</h2>
+<p class="section-lead">These are course requirements from across the program, listed in roughly the order I took them. Some were solo projects and some were team finals, written in five different languages. Each one was built and defended for a specific subject.</p>
+
+<article class="mp" id="mp-cipher">
+
+<h3>Multi-Cipher Console Program</h3>
+<p class="mp-meta">IT129, Information Assurance &amp; Security, C# (.NET console), Team</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A menu-driven cryptography suite. It carries several classic ciphers written from scratch, plus one cipher the team designed itself, all built on a small reusable console menu framework. The framework (<span class="em">Menu</span> and <span class="em">Choice</span>) links each menu item to a label, a key, and a function. That keeps the interface separate from the algorithms, so a new cipher can be added without changing the menu code.</p>
+<ul class="feat-list">
+<li><b>Caesar cipher:</b> a letter shift by a number you choose, with encrypt, decrypt, and info options.</li>
+<li><b>Vigenère cipher:</b> a keyword cipher that also prints the full Vigenère reference table.</li>
+<li><b>XOR cipher:</b> a repeating-key XOR shown as hex, with the hex parsed back to bytes on decrypt.</li>
+<li><b>Meguprazan cipher:</b> the group's own cipher, with matching encrypt and decrypt routines.</li>
+<li><b>Reusable menu engine:</b> colored titles, descriptions, and hotkeys drive the whole app.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Multi-cipher main menu" src="screenshots/cipher-menu.png"/>
+</div>
+<figcaption><b>Main menu.</b> The console screen listing the ciphers and their hotkeys.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Vigenère menu with an encryption run" src="screenshots/cipher-vigenere.png"/>
+</div>
+<figcaption><b>Vigenère.</b> The cipher submenu, then a sample message encrypted with a keyword.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">C#, .NET Console, Visual Studio 2022.</p>
+</div>
+</article>
+
+<article class="mp" id="mp-pycrypto">
+
+<h3>Python Cryptography Toolkit</h3>
+<p class="mp-meta">IT190-4P, Cryptography, Python 3, Solo</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>Two related pieces of cryptography coursework: a hand-written classic-cipher tool, and a benchmark that compares modern ciphers. The first part (<span class="em">Lab1.py</span>) is a menu-driven Caesar and polyalphabetic cipher written from scratch. It works across the full printable ASCII range (codepoints 32 to 126, mod 95) and checks the input, handles negative shifts, and validates message length. The second part (<span class="em">FishTacos</span>) moves to library-grade ciphers and measures how fast they run.</p>
+<ul class="feat-list">
+<li><b>Ciphers from scratch:</b> Caesar and polyalphabetic encryption across all printable ASCII, not only A to Z.</li>
+<li><b>Salsa20 against Blowfish:</b> a stream cipher next to a block cipher (CBC, with manual PKCS-style padding) using PyCryptodome, timed with <code>perf_counter()</code>.</li>
+<li><b>Test harnesses:</b> several test files, including an interactive one, plus sample data.</li>
+<li><b>Input validation:</b> checks on shift range and message length before it runs.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Lab1 Caesar/polyalphabetic menu" src="screenshots/pycrypto-lab1.png"/>
+</div>
+<figcaption><b>Lab1.</b> The Caesar and polyalphabetic menu with a sample encryption.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="AES, Blowfish and Salsa20 benchmark output" src="screenshots/pycrypto-benchmark.png"/>
+</div>
+<figcaption><b>FishTacos.</b> The cipher cascade check, then the AES, Blowfish, and Salsa20 timing results.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">Python 3, PyCryptodome, AES-256 (CBC), Salsa20, Blowfish (CBC).</p>
+</div>
+</article>
+
+<article class="mp" id="mp-marine">
+<h3>Marine Adventures, 2D Shooter</h3>
+<p class="mp-meta">Object-Oriented Programming, C#, WinForms (.NET 4.7.2), Team, 2023</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A desktop 2D shooter built to practice object-oriented game design. It uses one class per game idea, with real-time collision and spawning, power-ups, a boss enemy, and saved high scores. <span class="em">Character</span> and <span class="em">Environment</span> act as shared base classes, and <span class="em">Player</span>, <span class="em">Enemy</span> (with a <code>Boss</code> version), <span class="em">Bullet</span>, <span class="em">PowerUps</span>, and <span class="em">Obstacles</span> build on them.</p>
+<ul class="feat-list">
+<li><b>Real-time gameplay:</b> movement, shooting, collision detection, and enemy spawning on a game loop.</li>
+<li><b>Power-ups:</b> Health, Speed, and Attack pickups that change the player during a run.</li>
+<li><b>Boss encounter:</b> a separate boss enemy set up apart from the normal waves.</li>
+<li><b>Saved progress:</b> game state written to <code>gameSave.txt</code> and high scores added to <code>highScores.txt</code>.</li>
+<li><b>Screen flow:</b> a main window, game window, end screen, and high-score screen.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Marine Adventures main menu" src="screenshots/marine-menu.png"/>
+</div>
+<figcaption><b>Main menu.</b> The title screen with New Game, Load, High score, and Exit.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Marine Adventures boss fight" src="screenshots/marine-gameplay.png"/>
+</div>
+<figcaption><b>Gameplay.</b> The level 5 boss fight, loaded from a save, with the double-shot power-up active.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Marine Adventures high score screen" src="screenshots/marine-highscore.png"/>
+</div>
+<figcaption><b>High scores.</b> The saved leaderboard after a run, with sample names. Captured under Mono on Linux, so the window controls look different from Windows.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">C#, WinForms, .NET Framework 4.7.2, Visual Studio, Git (PR workflow).</p>
+</div>
+</article>
+
+<article class="mp" id="mp-resort">
+
+<h3>Resort Management Database</h3>
+<p class="mp-meta">Database design, SQL (T-SQL DDL), Team</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A relational schema design for a resort management system. This is a design deliverable (<span class="em">Statements.txt</span>) rather than a running app, and it is unfinished. Departments and Manager are written out with primary keys and a check constraint. Employees breaks off after two columns, so the file is a partial draft rather than a schema that would run.</p>
+<ul class="feat-list">
+<li><b>Departments:</b> the role is the primary key, with a <code>CHECK</code> constraint that limits roles to Accountant, Maintenance, or Reception, plus salary range and qualifications.</li>
+<li><b>Manager and Employees:</b> Manager is keyed on <code>ManagerID</code>, and Employees carries a <code>ManagedBy</code> column pointing back at it. The link is implied by the column name only. No <code>FOREIGN KEY</code> is declared, and <code>ManagedBy</code> never gets a datatype.</li>
+<li><b>Constraints first:</b> keys and checks written directly in the <code>CREATE TABLE</code> code as named <code>CONSTRAINT</code> clauses.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<p>This is a database design project with no application GUI. The screenshots below stand in for the schema code and its entity-relationship diagram.</p>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Resort schema ERD" src="screenshots/resort-erd.png"/>
+</div>
+<figcaption><b>ERD.</b> The Departments, Manager, and Employees tables, drawn from what the schema file declares.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="CREATE TABLE DDL" src="screenshots/resort-ddl.png"/>
+</div>
+<figcaption><b>DDL.</b> The T-SQL <code>CREATE</code> statements as the file has them, keys and checks included, Employees left unfinished.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">SQL (T-SQL), SQL Server / SSMS, Relational modelling.</p>
+</div>
+</article>
+
+<article class="mp" id="mp-docusafe">
+
+<h3>Document Management System, “DocuSafe”</h3>
+<p class="mp-meta">IT140P, Web systems &amp; databases, Kotlin, PHP, MySQL, Solo</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A document manager for personal documents: an Android app in Kotlin and Jetpack Compose on top of a PHP and MySQL backend. It tracks expiry dates, handles user login, and supports full create, read, update, and delete, including the files themselves. Users log in against a <span class="em">users</span> table with <code>password_verify()</code> and bcrypt-hashed passwords. Documents, and the file data, live in a <span class="em">docusafe</span> table as BLOBs. The project grew from an earlier records-only lab into the finished app.</p>
+<ul class="feat-list">
+<li><b>Secure login:</b> bcrypt-hashed passwords and prepared statements throughout.</li>
+<li><b>File storage:</b> uploads saved as BLOBs and streamed back when requested.</li>
+<li><b>Expiry tracking:</b> each document has an expiry date alongside its type and timestamps.</li>
+<li><b>Full CRUD and search:</b> add, edit, delete, and search documents per user.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--mobile">
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="DocuSafe login" src="screenshots/docusafe-login.png"/>
+</div>
+<figcaption><b>Login.</b> Sign-in checked against bcrypt-hashed passwords.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="DocuSafe document dashboard" src="screenshots/docusafe-dashboard.png"/>
+</div>
+<figcaption><b>Dashboard.</b> Stored documents with their expiry dates, soonest first. Sample data shown.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="DocuSafe upload" src="screenshots/docusafe-upload.png"/>
+</div>
+<figcaption><b>Upload.</b> Name, type, and expiry date, then the file, which is saved as a BLOB through a prepared insert.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">PHP, MySQL, XAMPP / Apache, Kotlin, Jetpack Compose, Ktor, bcrypt.</p>
+</div>
+</article>
+
+<article class="mp" id="mp-gearshift">
+
+<h3>GearShift Auto Rentals, Car-Rental Web App</h3>
+<p class="mp-meta">Web applications, ASP.NET Web Forms, C#, MS Access, Team</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A group final that builds a full car-rental site: public marketing pages, customer accounts, a car fleet you can browse and book, and an admin back office. It uses classic Web Forms, where each screen is an <code>.aspx</code> page with an <code>.aspx.cs</code> code-behind, grouped by area. Data is stored in a Microsoft Access database.</p>
+<ul class="feat-list">
+<li><b>Separate areas by role:</b> Auth (sign-up, login, profile), Fleet, User, Admin, and the public Home area.</li>
+<li><b>Browse and book:</b> view the fleet, open a car's details, and schedule a rental.</li>
+<li><b>Customer bookings:</b> a view of the customer's own reservations.</li>
+<li><b>Admin office:</b> manage every reservation and user account.</li>
+<li><b>Access database:</b> <code>GearShiftAutoRentals.accdb</code>, with JSON handled by Newtonsoft.Json.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="GearShift home page" src="screenshots/gearshift-home.png"/>
+</div>
+<figcaption><b>Home.</b> The public landing page.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="GearShift fleet browse" src="screenshots/gearshift-fleet.png"/>
+</div>
+<figcaption><b>Fleet.</b> The car grid, where each card opens that car's detail page. Sample cars shown.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="GearShift booking dialog with start and end dates" src="screenshots/gearshift-schedule.png"/>
+</div>
+<figcaption><b>Schedule.</b> The booking dialog on a car's detail page, with the rental dates filled in.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="GearShift admin bookings with approve and deny buttons" src="screenshots/gearshift-admin.png"/>
+</div>
+<figcaption><b>Admin.</b> Every booking with Approve and Deny, and the balance still due. Sample data, captured under Mono on Linux with the Access data moved to SQLite.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">ASP.NET Web Forms, C#, .NET 4.8.1, Microsoft Access, Newtonsoft.Json, Visual Studio.</p>
+</div>
+</article>
+
+<article class="mp" id="mp-ccis">
+<h3>College Events Attendance App</h3>
+<p class="mp-meta">Database Fundamentals, final, Xamarin.Android (C#), PHP, Oracle, Team</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A native Android app for creating college (CCIS) events and recording attendance. It was the final project for Database Fundamentals, built by a team with a real pull-request workflow and full git history. The Android UI has one Activity per screen. All data access goes through a single <span class="em">DatabaseHander</span> class that calls PHP scripts over HTTP, backed by an Oracle database through OCI8.</p>
+<ul class="feat-list">
+<li><b>Event lifecycle:</b> create, edit, and manage events from their own screens.</li>
+<li><b>Attendance:</b> record who attended an event, read back through an Oracle view.</li>
+<li><b>Native app with an enterprise database:</b> Xamarin.Android talking to Oracle through a PHP layer.</li>
+<li><b>Team workflow:</b> merged pull requests with a public history.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--mobile">
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="CCIS login" src="screenshots/ccis-login.png"/>
+</div>
+<figcaption><b>Login.</b> Sign-in and entry to the app.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="CCIS admin home" src="screenshots/ccis-admin-home.png"/>
+</div>
+<figcaption><b>Admin home.</b> The organizer's home screen with the attendance dashboards.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="CCIS create event" src="screenshots/ccis-create-event.png"/>
+</div>
+<figcaption><b>Create event.</b> The form for a new CCIS event.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="CCIS attendance list with event picker" src="screenshots/ccis-attendance.png"/>
+</div>
+<figcaption><b>Attendance.</b> Attendees with their events, picked through the event filter. Sample data from a stand-in for the Oracle backend, rebuilt with .NET for Android to run on Linux.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">Xamarin.Android (C#), MonoAndroid 13.0, PHP, Oracle Database (OCI8), XAMPP, Visual Studio 2022.</p>
+</div>
+</article>
+
+<article class="mp" id="mp-inventory">
+
+<h3>Inventory Management App</h3>
+<p class="mp-meta">Mobile application development, Xamarin.Android (C#), PHP REST, MySQL, Team</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A native Android inventory app with user accounts, backed by a custom PHP REST API over MySQL. The code keeps the UI and the data cleanly apart: each feature pairs an <code>Activity</code> (the screen) with a <code>Handler</code> (the API call). Inventory is scoped to each user, and item types come from a bundled catalog.</p>
+<ul class="feat-list">
+<li><b>Accounts:</b> register and log in against the REST API.</li>
+<li><b>Full CRUD:</b> add, update, and delete items, plus search and sort.</li>
+<li><b>Activity and Handler design:</b> screens kept separate from the code that calls the API.</li>
+<li><b>Per-user data:</b> an <code>itemsTable</code> scoped by owner, with types from an XML catalog (Clothing, Food, Technology, Other).</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--mobile">
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Inventory login screen" src="screenshots/inventory-welcome.png"/>
+</div>
+<figcaption><b>Welcome.</b> Login and registration.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Inventory list with search and sort" src="screenshots/inventory-list.png"/>
+</div>
+<figcaption><b>List.</b> The user's items with search and a type filter. Sample data shown.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Inventory add/update item" src="screenshots/inventory-additem.png"/>
+</div>
+<figcaption><b>Add or update.</b> The item form with a type picker. Rebuilt with .NET for Android to run on Linux.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">Xamarin.Android (C#), MonoAndroid 13.0, PHP REST API, MySQL, XAMPP, Visual Studio.</p>
+</div>
+</article>
+
+<article class="mp" id="mp-iot">
+
+<h3>IoT Monitoring and Control Dashboard</h3>
+<p class="mp-meta">IT155P, IoT / full-stack, Next.js 16, React 19, Supabase, Wemos, Team, 2024</p>
+<div class="subblock">
+<h4>Discussion of the features</h4>
+<p>A prepaid RFID parking-card system with built-in environmental monitoring, and the most recent stack in this set. An RFID-equipped Wemos (ESP8266) reads parking cards, logs each vehicle's entry and exit, and reports temperature and humidity from a DHT sensor. A Next.js dashboard manages the cards, balances, and parking logs, and a mobile client shows the sensor readings and controls an LED on the device. The project has three tiers: PHP endpoints that the microcontroller calls, PHP endpoints for a mobile client, and the Next.js website backed by Supabase.</p>
+<ul class="feat-list">
+<li><b>Prepaid cards:</b> issue an RFID card with a random ID and a starting balance, then top it up.</li>
+<li><b>Entry and exit billing:</b> parking logs with automatic timestamps and a calculated total.</li>
+<li><b>Live sensor data:</b> the device sends DHT temperature and humidity readings to the backend, and the mobile client reads the latest values.</li>
+<li><b>LED and switch:</b> the mobile client turns an LED on the device on or off and reads the state of a switch on the device.</li>
+<li><b>Management UI:</b> an App Router dashboard with card and log tables (shadcn/ui and TanStack Table) that talks to Supabase directly.</li>
+</ul>
+</div>
+<div class="subblock">
+<h4>Screenshots of the GUI</h4>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="IoT dashboard cards and logs" src="screenshots/iot-dashboard.png"/>
+</div>
+<figcaption><b>Dashboard.</b> Card holders and parking logs.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Create RFID card" src="screenshots/iot-createcard.png"/>
+</div>
+<figcaption><b>Create card.</b> Issue a prepaid RFID card.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Card balances table" src="screenshots/iot-topup.png"/>
+</div>
+<figcaption><b>Top-up.</b> The balance list for every issued card. The top-up itself is written by the device endpoint. Sample data shown.</figcaption>
+</figure>
+</div>
+</div>
+<div class="subblock">
+<h4>Software used</h4>
+<p class="stack">Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Table, Supabase (Postgres), PHP, MySQL.</p>
+</div>
+<div class="subblock">
+<h4>Hardware used</h4>
+<p class="stack">Wemos D1 (ESP8266), RFID reader (RC522), RFID cards, DHT temp/humidity sensor, LED, Relay / switch module.</p>
+</div>
+</article>
+</section>
+
+<section class="section" id="capstone">
+<h2>Capstone project</h2>
+<div class="capstone-hero">
+<h3 class="capstone-title">Community-Based Reporting and Response System</h3>
+<p class="capstone-sub">A community-based reporting and response system with geotagging for City Disaster Risk Reduction and Management Offices (CDRRMOs). It was designed and built as an academic project, with the Biñan City CDRRMO as the model case, so the same approach could be reused by other Philippine LGUs.</p>
+<div class="hero-rows">
+<div class="row"><div class="row-label">Authors</div><div class="row-body">Juan Raphael A. Dilag, Miguel Joseph M. Medina, Gian Ludvig L. Reyes</div></div>
+<div class="row"><div class="row-label">Adviser</div><div class="row-body">Leonnel D. De Mesa</div></div>
+<div class="row"><div class="row-label">Institution</div><div class="row-body">Mapúa Malayan Colleges Laguna, College of Computer &amp; Information Science</div></div>
+<div class="row"><div class="row-label">Model locale</div><div class="row-body">Biñan City CDRRMO</div></div>
+<div class="row"><div class="row-label">Architecture</div><div class="row-body">4 layers, 3 apps and an admin portal on a shared Supabase backend</div></div>
+</div>
+</div>
+
+<div class="subblock" id="cap-discussion">
+<h4>Discussion of the features</h4>
+<p>The system is designed to update how an LGU disaster office handles incident reports and emergency dispatch, replacing phone-hotline reporting, paper logbooks, and radio dispatch with a real-time system that works across web and mobile. Phone-based reporting often gives incomplete details, wrong locations, and slow response. The command center has no single view, and field responders have no digital navigation or clear way to report back. Each app below solves one of these problems. They all share one Supabase backend, built in four layers (presentation, application, business, and data), with PostGIS handling the map and routing data.</p>
+<div class="iface">
+<h4>Citizen Mobile Application</h4>
+<p>The public app for sending structured, geotagged reports with photos and video. Before a citizen can report, the app requires a few steps: email and phone verification, then government-ID verification (OCR reads the name, address, and date of birth) to cut down on fake reports, admin approval, and TOTP MFA at login. Reports are split into Emergency (dispatched right away) and Non-Emergency or community issues (sent to city departments). Each report picks up the phone's GPS location and any photos or video, and the citizen can track the assigned responder and confirm when the issue is resolved. A directory of local hotlines gives a quick-call option.</p>
+</div>
+<div class="iface">
+<h4>CDRRMO Admin Web Portal</h4>
+<p>The command-center dashboard. New reports appear on a Mapbox map in real time through Supabase WebSocket listeners, split into emergency and non-emergency queues and sorted by type (Fire, Medical, Traffic, Police, Weather), each with its own urgency animation. Operators check reports, assign them to specific field units (which links the report to a responder), and watch analytics on how often incidents happen, where, and how fast they are handled. They can also push public advisories to citizens' phones and create responder accounts outside the public sign-up.</p>
+</div>
+<div class="iface">
+<h4>Responder Mobile Application</h4>
+<p>The app for responders in the field. A real-time feed delivers assignments with the full context: media, category, and citizen details. Built-in maps give turn-by-turn directions to the exact coordinates. A one-tap status update (En Route, On Scene, Resolved) updates both the admin dashboard and the citizen right away. While en route, the app streams live GPS back to the command center.</p>
+</div>
+<div class="callout">
+<h4>Security and data privacy</h4>
+<p>Built to follow the Philippine Data Privacy Act of 2012 (RA 10173). It uses AES-256 to encrypt personal data at rest and SSL/TLS in transit. Access is controlled by role through Supabase Row-Level Security, which separates the citizen, pending_citizen, responder, and operator accounts. Operators and responders must use MFA. Input validation and rate limiting help block SQL injection and cross-site scripting.</p>
+</div>
+<div class="callout">
+<h4>Methodology and evaluation</h4>
+<p>Built with Agile Scrum in one-week sprints, tracked in GitHub Projects. Work was done on feature branches and merged through pull requests with peer review. Testing ran throughout each sprint and covered unit and integration tests, end-to-end runs from citizen to responder, cross-platform and map testing, load and stress tests, and security scans. This was followed by usability testing with 20 participants using the System Usability Scale, and User Acceptance Testing with 65 participants working through simulated real scenarios.</p>
+</div>
+</div>
+
+<div class="subblock" id="cap-screens">
+<h4>Screenshots of the GUI</h4>
+<h5 class="shot-group-title">Citizen app: reporting and verification</h5>
+<div class="shot-grid shot-grid--mobile">
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Citizen app welcome screen with sign-in and create account" src="screenshots/cap-citizen-onboarding.png"/>
+</div>
+<figcaption><b>Onboarding.</b> The welcome screen. Sign-up is checked by Turnstile, and login uses MFA.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Government ID verification steps" src="screenshots/cap-citizen-idverify.png"/>
+</div>
+<figcaption><b>ID verification.</b> The Didit check: ID capture, a selfie liveness test, then review.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Citizen incident report form" src="screenshots/cap-citizen-report.png"/>
+</div>
+<figcaption><b>Report.</b> The geotagged report form with media.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Report status progression with live map link" src="screenshots/cap-citizen-tracking.png"/>
+</div>
+<figcaption><b>Tracking.</b> The report moving from Pending to Dispatch, with a link to the live map of the responder.</figcaption>
+</figure>
+</div>
+<h5 class="shot-group-title">Admin portal: command center</h5>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Real-time incident map" src="screenshots/cap-admin-map.png"/>
+</div>
+<figcaption><b>Triage map.</b> The live Mapbox view of incoming reports.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Portal dashboard with the incident queue" src="screenshots/cap-admin-dispatch.png"/>
+</div>
+<figcaption><b>Dashboard.</b> The incident queue, where each report is checked and a unit assigned through Manage.</figcaption>
+</figure>
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Analytics dashboard" src="screenshots/cap-admin-analytics.png"/>
+</div>
+<figcaption><b>Analytics.</b> Frequency, location, and response times.</figcaption>
+</figure>
+</div>
+<h5 class="shot-group-title">Responder app: field response</h5>
+<div class="shot-grid shot-grid--mobile">
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Dispatch feed" src="screenshots/cap-responder-feed.png"/>
+</div>
+<figcaption><b>Feed.</b> Real-time incoming assignments.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Incident details" src="screenshots/cap-responder-details.png"/>
+</div>
+<figcaption><b>Details.</b> Full context: media, category, and location.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Turn-by-turn navigation" src="screenshots/cap-responder-nav.png"/>
+</div>
+<figcaption><b>Navigation.</b> Turn-by-turn routing to the incident.</figcaption>
+</figure>
+<figure class="shot shot--mobile">
+<div class="shot-frame">
+<img alt="Assignment marked On Scene with a Resolve button" src="screenshots/cap-responder-status.png"/>
+</div>
+<figcaption><b>Status.</b> One-tap En Route, On Scene, or Resolved.</figcaption>
+</figure>
+</div>
+<h5 class="shot-group-title">Landing: public site</h5>
+<div class="shot-grid shot-grid--web">
+<figure class="shot shot--web">
+<div class="shot-frame">
+<img alt="Public landing page" src="screenshots/cap-landing.png"/>
+</div>
+<figcaption><b>Landing.</b> The public information site for the system.</figcaption>
+</figure>
+</div>
+</div>
+
+<div class="subblock" id="cap-software">
+<h4>Software used</h4>
+
+<p class="stack"><strong>Backend and data:</strong> Supabase, PostgreSQL, PostGIS, Supabase Auth, Row-Level Security, Edge Functions, Realtime (WebSockets), Storage buckets.</p>
+<p class="stack"><strong>Admin web:</strong> Next.js (App Router), React, TypeScript, Tailwind CSS, Mapbox GL JS, Lucide, Sonner.</p>
+<p class="stack"><strong>Mobile apps:</strong> React Native, Expo, Expo Router, NativeWind, React Navigation, react-native-maps, expo-location, expo-notifications.</p>
+<p class="stack"><strong>Identity and security:</strong> Didit ID verification (OCR), Cloudflare Turnstile, TOTP MFA, AES-256, SSL/TLS.</p>
+<p class="stack"><strong>Process and tooling:</strong> Git, GitHub Projects, Agile Scrum, Jest.</p>
+
+</div>
+
+<div class="subblock" id="cap-hardware">
+<h4>Hardware used</h4>
+<p>The system is software that runs on standard devices and cloud servers. The hardware below is what it relies on and was tested on, not anything custom-built.</p>
+<p class="stack">Android smartphones (citizen &amp; responder apps), iOS devices (cross-platform target), Device GPS / location sensor, Device camera (media &amp; ID capture), Development workstations, Cloud servers (Supabase-managed PostgreSQL).</p>
+</div>
+</section>
+
+<section class="section" id="seminars">
+<h2>Seminars and workshops</h2>
+<p class="section-lead">Nine technical seminars and workshops I attended for IT180L across my final year, ordered by how closely they relate to business analysis and project delivery. Each entry is a short summary of what it covered and the takeaway I drew from it.</p>
+<div class="sem-list">
+
+<article class="sem" id="sem-agile">
+
+<h3>116th Agile Philippines Meetup</h3>
+<p class="mp-meta">Agile Philippines, Brillantes &amp; Escañan, Feb 20, 2026, Community meetup</p>
+<p class="sem-body">The 116th run of the long-running Agile Philippines meetup, held at GCash's BGC office. A community night for Agile practitioners, from Scrum Masters and developers to project managers and students, to swap notes on how teams run software delivery day to day rather than how the framework says they should.</p>
+
+<p class="sem-take"><b>Takeaway.</b> Hearing working Scrum Masters and project managers talk through where Agile bends under real deadlines was more useful than any by-the-book version of it. It maps straight onto how I work as a business analyst between users and engineers, and onto how my capstone team ran its sprints.</p>
+</article>
+
+<article class="sem" id="sem-digitaltransformation">
+
+<h3>Leading Digital Transformation</h3>
+<p class="mp-meta">JC Principe, CITO / CISO / DPO, Jun 3, 2026, Industry lecture</p>
+<p class="sem-body">A C-level view of putting cloud, big data, AI, and IoT to work inside real business processes, with examples across banking, healthcare, retail, and agriculture, and a frank look at legacy systems and data privacy. The parts on protecting sensitive personal data in banking and healthcare landed as a genuine wake-up call.</p>
+<p class="sem-take"><b>Takeaway.</b> Technology does not change things on its own; people using it do. The job is aligning a technical solution with the actual community or business problem, which is exactly what my Biñan City capstone is trying to do.</p>
+</article>
+
+<article class="sem" id="sem-powerbi">
+
+<h3>Power BI Fundamentals</h3>
+<p class="mp-meta">Florante Sangrenes, PUP, Hands-on data lab</p>
+<p class="sem-body">A hands-on lab on business intelligence: importing and cleaning messy data with Power Query, building relational star-schema models, writing basic DAX, and assembling interactive dashboards that tell a data story. When the desktop app would not run on my Linux laptop, I switched to the web version and kept up.</p>
+<p class="sem-take"><b>Takeaway.</b> Generating incident data is pointless unless someone can see it. The lab gave me concrete ideas for the capstone, like heat maps and response-time tracking that local officials can read at a glance.</p>
+</article>
+
+<article class="sem" id="sem-testautomation">
+
+<h3>Quality at the Speed of Innovation</h3>
+<p class="mp-meta">Tricentis / AIDT, Elbert Guintivano, Mar 13, 2026, Lecture</p>
+<p class="sem-body">A session on continuous testing and how AI-augmented platforms automate end-to-end testing to manage risk and speed up enterprise releases. It made the case that shipping code fast is worthless if the code is broken or insecure.</p>
+<p class="sem-take"><b>Takeaway.</b> I came away wary of fully closed-loop automation, where one AI writes the code and another tests it. Human verification is still the anchor of real quality assurance.</p>
+</article>
+
+<article class="sem" id="sem-iot">
+
+<h3>IoT in Action: From Concept to Connection</h3>
+<p class="mp-meta">AWS Cloud Club PUP, John Paul C., Jan 27, 2026, Competitive workshop, Champion</p>
+<p class="sem-body">A hands-on IoT competition run as a timed race. Teams moved through rotational stations to assemble microcontrollers, wire up sensors, and connect the devices to AWS, taking a bare concept through to a live, working build. Short talks set up the state of IoT and how AWS handles the cloud side of connected devices. My team won it.</p>
+
+<p class="sem-take"><b>Takeaway.</b> The race rewarded getting the hardware, the firmware, and the cloud link working together against a clock, not any one piece on its own. It lined up with the IoT builds I have already done, and it was a good reminder that a connected system only counts once every layer talks to the next.</p>
+</article>
+
+<article class="sem" id="sem-agentcamp">
+
+<h3>Global AI Manila AgentCamp 2026</h3>
+<p class="mp-meta">Global AI Manila, Ziggy Zulueta, Feb 20, 2026, Hands-on workshop</p>
+<p class="sem-body">A hands-on workshop on designing, building, and deploying intelligent agents with the Microsoft Agent Framework, using GitHub Workspaces and Azure to provision the environments. I built and deployed a working agent, one that orders pizza through an MCP server, ahead of the room, working through dependency and path errors in the provided scripts as I went.</p>
+<p class="sem-take"><b>Takeaway.</b> The real skill on show was not the framework but reading error logs and fixing configs under time pressure. Debugging a broken setup quickly matters more than knowing the theory cold.</p>
+</article>
+
+<article class="sem" id="sem-cloud">
+
+<h3>Head in the Clouds: How AI Transforms Cloud Computing</h3>
+<p class="mp-meta">Mapúa MCL CCIS Student Council, Bryl Kezter Lim, Jul 4, 2026, Seminar &amp; Q&amp;A</p>
+<p class="sem-body">A seminar built on the premise that every AI breakthrough rests on a cloud foundation, working through how AI is reshaping cloud technologies, how those technologies power modern applications, and where the openings are for the next wave of tech professionals. The speaker's own track record, from shipping consumer apps to running a large developer community, kept it grounded in practice.</p>
+<p class="sem-take"><b>Takeaway.</b> AI is a powerful tool when it is used well: not leaned on to replace what you can already do, but used to amplify it. Over-reliance is the failure mode; amplification is the point.</p>
+</article>
+
+<article class="sem" id="sem-telco">
+
+<h3>Philippine Telecommunication Summit 2026</h3>
+<p class="mp-meta">DICT, Feb 5, 2026, Panels &amp; industry Q&amp;A</p>
+<p class="sem-body">A summit on the future of Philippine connectivity: 5G expansion, fiber deployment, digital infrastructure, and legislation like the Konektadong Pinoy Act and the National Digital Connectivity Plan. The throughline for me was that even good code depends on physical network infrastructure actually reaching the user.</p>
+<p class="sem-take"><b>Takeaway.</b> It exposed a real weakness in my capstone's assumption of stable 5G or WiFi. It pushed me to design for offline fallbacks, like standard phone routing, in areas with poor connectivity.</p>
+</article>
+
+<article class="sem" id="sem-web3">
+
+<h3>Proof of Effort: ERC-20 and On-Chain AI Agents</h3>
+<p class="mp-meta">Danielle Meer, Mar 14, 2026, Lecture &amp; gamified lab</p>
+<p class="sem-body">An introduction to Web3, blockchain architecture, and decentralized finance, with a gamified platform where we interacted with smart contracts, pulled testnet tokens from a faucet, and saw how ERC-20 tokens work. It set a decentralized, immutable-ledger model of trust against the centralized relational databases I am used to.</p>
+<p class="sem-take"><b>Takeaway.</b> A humbling reminder of how wide this field is and how much continuous learning it takes. A tamper-proof public ledger is a genuinely interesting design option for securing public-sector data.</p>
+</article>
+</div>
+</section>
+<section class="section contact" id="contact">
+<h2>Back to the portfolio</h2>
+<p>This page covers my academic software. For my work experience and other projects, go back to the <a href="index.html">main portfolio</a>.</p>
+<a class="big-mail" href="mailto:juanraphaeldilag@gmail.com">juanraphaeldilag@gmail.com</a>
+<div class="contact-links">
+<a href="index.html">Main portfolio</a>
+<a href="documents/Juan_Raphael_Dilag_Resume.pdf">Résumé (PDF)</a>
+<a href="https://github.com/JRADilag">GitHub (coursework)</a>
+</div>
+<p class="footer-note">Juan Raphael Dilag, 2026</p>
+</section></main></div>
+
+<script src="coursework.js"></script>
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer="" src="/_vercel/insights/script.js"></script>
 </body>
 </html>

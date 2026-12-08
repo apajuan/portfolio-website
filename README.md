@@ -9,7 +9,7 @@ Built deliberately as a **lean, dependency-free static site**: plain HTML, CSS, 
 - `index.html`: all homepage content, rendered statically so it works without JavaScript and can be crawled.
 - `home.css`: homepage styles (Schibsted Grotesk headings, Source Serif 4 body text).
 - `home.js`: the Game of Life hero (pauses for reduced motion) and the case study pages, whose text lives in a `PROJECTS` array keyed by id.
-- `coursework.html`, `coursework.css`, `coursework.js`, `styles.css`: the coursework page.
+- `coursework.html`, `coursework.css`, `coursework.js`: the coursework page. It loads `home.css` first, so both pages share the same fonts, colours and header.
 - `documents/`: résumé and certificate PDFs served with the site.
 
 ## Run locally
