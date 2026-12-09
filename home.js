@@ -4,46 +4,47 @@
 
   var PROJECTS = [
     {
-      id: 'fmcg', num: '01', title: 'Business Analysis & Project Management Internship',
-      org: 'Gardenia Bakeries (Philippines), Inc., MIS Department', year: '2026',
-      role: 'IT Business Analyst / Project Management Intern', confidential: true, terminal: false,
-      tags: ['BA', 'PM', 'QA', 'Requirements', 'FSD', 'Process Mapping', 'Workflow Automation', 'Jira', 'draw.io', 'AppSheet', 'UAT', 'Defect Management'],
-      problem: 'An internal quality-audit process was still manual and needed to be digitized. Separately, two production-bound system changes across a national distribution network needed full validation before go-live.',
-      contribution: 'I owned the audit-workflow digitization from the first stakeholder session to the configured build, covering both the analysis and the delivery. On the two other projects I joined QA, running test cycles and working defects to closure with the developers.',
-      outcomeSummary: 'Took an internal audit process from requirements to a working digital workflow, and validated a billing change for ~800 retail stores (1,000+ test cases) and an Android upgrade for hundreds of field devices, with release-blocking defects closed before go-live.',
+      id: 'fmcg', num: '01', title: 'IT business analysis internship at Gardenia',
+      org: 'Gardenia Bakeries (Philippines), Inc., MIS department', year: '2026',
+      role: 'IT business analyst and project management intern', confidential: true, terminal: false,
+      tags: [],
+      problem: 'The company’s internal quality audit still ran on paper and needed to move to a digital process. At the same time, two system changes were about to go live across the company’s nationwide distribution network and had to be tested first: an invoicing update for about 800 retail stores, and an Android upgrade for the delivery tablets.',
+      contribution: 'I owned the audit project from the first requirements session to the first working version, so I did both the analysis and the build. On the other two projects I worked as a tester, running test cases and following each defect with the developers until it was fixed.',
+      outcomeSummary: '',
       approach: [
-        { label: 'Requirements & spec', body: 'Ran requirements-elicitation sessions with 5 to 6 stakeholders across two departments, mapped As-Is and To-Be process flows in draw.io, and authored the Functional Specification Document that became the agreed baseline for an ISO-aligned quality-audit workflow.' },
-        { label: 'Build & delivery', body: 'Configured the digitized audit workflow in the company’s document management system, keeping it traceable back to the spec. Separately, rebuilt and extended the MIS department’s access request app in AppSheet and Google Sheets, with a multi-stage approval process, an audit log that cannot be edited, and automated email notifications.' },
-        { label: 'QA track', body: 'Designed and executed test cases in Excel, tracked defects to closure in Jira, and worked with developers on fixes across two projects: an invoicing/billing reconfiguration and an Android OS upgrade for a field-delivery tablet application.' }
+        { label: 'Requirements and the spec', body: 'I ran requirements sessions with five to six people from two departments. I mapped how the audit worked on paper and how it should work once digital, using draw.io, and wrote the functional spec. I then went through it with the business users to confirm it before the build.' },
+        { label: 'Building it', body: 'I configured the first version of the audit workflow in the company’s document management system and checked it against the spec. Separately, I rebuilt and extended the MIS department’s access request app in AppSheet and Google Sheets. It is built for the whole company, including visitors and outside parties, with a multi-stage approval process, an audit log that can’t be edited, and automatic email notifications.' },
+        { label: 'Testing', body: 'I wrote and ran test cases in Excel and logged defects in Jira, working with the developers on each fix. This covered two projects: the invoicing update and the Android upgrade for the delivery tablets.' }
       ],
       outcomes: [
-        'Delivered a digitized quality-audit workflow, from the first stakeholder session to the configured build, with the FSD as the agreed baseline.',
-        'Validated a customer billing/invoicing reconfiguration impacting ~800 retail stores nationwide via 1,000+ test cases, tracking 11 defects to closure before release.',
-        'Ran regression testing (235 test cases) on an Android OS upgrade deployed across hundreds of field devices nationally, catching a critical blocking defect that kept a faulty release out of production logistics.'
+        'The audit process went from paper to a first working digital version, built from the spec I wrote. When my internship ended, I handed it over with user guides and documentation.',
+        'I ran 1,184 test cases on the invoicing update for about 800 retail stores and followed 11 defects in Jira until each was fixed before release.',
+        'I ran 235 test cases on the Android upgrade and caught a critical bug before rollout. It would have sent delivery trucks across the country back to the warehouse, an estimated ₱1 million or more per day in fuel and staff time, before counting spoiled bread.'
       ],
-      stack: ['Business Analysis', 'Project Management', 'Requirements Elicitation', 'FSD', 'As-Is/To-Be Mapping', 'AppSheet', 'Jira', 'draw.io', 'Excel', 'UAT', 'Defect Management'],
+      stack: ['Requirements sessions', 'process mapping', 'functional specs', 'test case design', 'user acceptance testing', 'defect tracking', 'Jira', 'draw.io', 'AppSheet', 'Excel'],
       repoLink: null
     },
     {
-      id: 'capstone', num: '02', title: 'Community-Based Reporting & Response System',
-      org: 'Capstone, designed around the Biñan City CDRRMO', year: '2025',
-      role: 'Lead Researcher & Developer', confidential: false, terminal: false,
-      tags: ['BA', 'PM', 'Requirements', 'Agile/Scrum', 'UAT', 'System Architecture', 'Mobile', 'Web Portal', 'AES-256/RBAC/MFA', 'Civic Tech', 'Security'],
-      problem: 'The Biñan City CDRRMO relied on manual, verbal-only incident-reporting workflows with no real-time coordination and no data trail.',
-      contribution: 'I led our three-person team. I ran requirements analysis and stakeholder validation, set the system architecture, and coordinated development through one-week sprints, while writing the applications myself.',
-      outcomeSummary: 'A three-app incident reporting and dispatch system, designed and built as an alternative to a manual, verbal-only workflow, planned in one-week sprints and checked through usability testing (20 participants) and UAT (65 participants).',
+      id: 'capstone', num: '02', title: 'Community reporting and response system',
+      org: 'Capstone at Mapúa, designed around the Biñan City CDRRMO', year: '2025',
+      role: 'Lead researcher and developer', confidential: false, terminal: false,
+      tags: [],
+      problem: 'At the Biñan City disaster risk office, incident reports came in only by phone or radio. There was no single place to see every open incident, no live coordination with responders, and no record of what happened afterwards.',
+      contribution: 'I led a team of three. I ran the requirements work, set the system design and planned our sprints. I also wrote most of the code, with help from my two teammates.',
+      outcomeSummary: '',
       approach: [
-        { label: 'Requirements & planning', body: 'Worked out the requirements with the CDRRMO as the model case: how reports come in, who validates them, and how responders get dispatched. Broke the build into one-week Agile Scrum sprints tracked in GitHub Projects, with feature branches and peer-reviewed pull requests.' },
-        { label: 'Architecture & build', body: 'Designed and built a four-layer modular system: a mobile app for geotagged incident reporting and real-time responder coordination; a responder interface; and a centralized web administrative portal for incident validation, resource dispatching, and geographic data analytics. Security follows the Data Privacy Act (AES-256/SSL encryption, role-based access control, MFA).' },
-        { label: 'Testing & acceptance', body: 'Testing ran inside every sprint: unit, integration, end-to-end, load, and security scans. The finished system then went through usability testing with 20 participants on the System Usability Scale, and User Acceptance Testing with 65 participants working through simulated scenarios.' }
+        { label: 'Requirements and planning', body: 'We used the CDRRMO as our model case and worked out how reports come in, who checks them and how responders get sent out. We split the build into one-week Scrum sprints in GitHub Projects. Each feature got its own branch and was reviewed by a teammate before it was merged.' },
+        { label: 'Design and build', body: 'The system is three connected apps on one shared Supabase backend (PostgreSQL and PostGIS): a resident app for reporting incidents with GPS location and photos, a command center web portal where operators check reports, send responders and watch incidents on a live map, and a responder app for taking dispatches and updating their status. Before residents can send a report, they confirm their contact details and verify a government ID, which an operator then approves.' },
+        { label: 'Security', body: 'Security was designed to follow the Data Privacy Act. Personal data is encrypted with AES-256, database rules limit what each role can see, every account signs in with multi-factor authentication, and every status change is logged under the operator who made it.' },
+        { label: 'Testing', body: 'Testing ran in every sprint. The portal has 152 automated tests that cover 89% of its lines of code. When the build was done, we ran usability testing with 20 people using the System Usability Scale, then user acceptance testing with 65 people working through simulated incidents.' }
       ],
       outcomes: [
-        'Took the system from requirements and architecture to a working mobile app, responder interface, and web portal.',
-        'Kept a three-person team on one-week sprints, tracked in GitHub Projects, with peer review before each merge.',
-        'Ran usability testing (20 participants, SUS) and UAT (65 participants) on the finished build.',
-        'Built in a DPA-compliant security framework (AES-256/SSL, RBAC, MFA) from the start.'
+        'A working resident app, responder app and command center portal, taken from requirements to a finished build.',
+        'Residents can report police, medical, fire and other incidents, and follow each report until it is resolved.',
+        '152 automated tests covering 89% of the portal’s code.',
+        'Usability testing with 20 people and user acceptance testing with 65.'
       ],
-      stack: ['Requirements Analysis', 'Stakeholder Management', 'Agile/Scrum', 'GitHub Projects', 'UAT', 'System Architecture', 'Mobile Development', 'Web Portal', 'AES-256 / RBAC / MFA'],
+      stack: ['Requirements analysis', 'Scrum', 'GitHub Projects', 'user acceptance testing', 'Supabase', 'PostgreSQL', 'PostGIS', 'Next.js', 'React Native', 'Expo'],
       repoLink: null
     },
     {
